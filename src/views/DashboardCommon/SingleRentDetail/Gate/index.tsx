@@ -25,8 +25,8 @@ interface Props {
 }
 
 const StyledGateContainer = styled('div')(({ theme }) => ({
-  border: `1px solid ${theme.colors.primary}`,
-  borderLeft: `4px solid ${opacify(0.5, theme.colors.primary)}`,
+  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
+  borderLeft: `4px solid ${theme.colors.primary}`,
   boxShadow: theme.shadows.soft,
   padding: theme.spacing * 4,
   borderRadius: theme.spacing * 2,

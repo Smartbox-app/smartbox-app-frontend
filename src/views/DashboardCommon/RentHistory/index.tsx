@@ -46,7 +46,7 @@ const StyledSinglePeriod = styled('li')(({theme}) => ({
   border: `1px solid ${opacify(0.5, theme.colors.border.primary)}`,
   boxShadow: theme.shadows.soft,
   borderRadius: theme.spacing * 2,
-  padding: theme.spacing * 2,
+  padding: theme.spacing * 4,
 }));
 
 const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
