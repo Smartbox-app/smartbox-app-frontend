@@ -25,15 +25,16 @@ interface Props {
 }
 
 const StyledGateContainer = styled('div')(({ theme }) => ({
-  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
   borderLeft: `4px solid ${theme.colors.primary}`,
+  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
+
   boxShadow: theme.shadows.soft,
   padding: theme.spacing * 4,
   borderRadius: theme.spacing * 2,
   textAlign: 'center',
   '@media (min-width: 768px)': {
     textAlign: 'left',
-  }
+  },
 }));
 
 const StyledGateDescription = styled.p`

@@ -43,7 +43,7 @@ const StyledSubHeader = styled('h4')({
 const StyledSinglePeriod = styled('li')(({theme}) => ({
   marginBottom: '10px',
   paddingBottom: '10px',
-  border: `1px solid ${opacify(0.5, theme.colors.border.primary)}`,
+  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
   boxShadow: theme.shadows.soft,
   borderRadius: theme.spacing * 2,
   padding: theme.spacing * 4,
