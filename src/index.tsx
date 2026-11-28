@@ -41,7 +41,8 @@ const bootstrap = async () => {
     document.getElementById('root') as HTMLElement,
   );
 
-  ApiService.setUrl();
+  await ApiService.setUrl();
+  await ApiService.settleCookieEpoch();
 
   root.render(
     <StrictMode>
