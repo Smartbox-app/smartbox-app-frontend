@@ -54,12 +54,15 @@ const postWebRefresh = async () => {
       'Content-Type': 'application/json',
     };
     ApiService.withLanguage(headers);
-    const response = await fetch(`${ApiService.url}auth/refresh`, {
-      method: 'POST',
-      headers,
-      credentials: 'include',
-      body: '{}',
-    });
+    const response = await fetch(
+      ApiService.wrapUrlWithTenant(`${ApiService.url}auth/refresh`),
+      {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: '{}',
+      },
+    );
     const data = await response.json();
     return data?.result === ApiResult.ok;
   } catch {
