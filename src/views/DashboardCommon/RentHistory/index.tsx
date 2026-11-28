@@ -14,6 +14,7 @@ import {
 } from 'src/utils/rent-agreement';
 
 import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
+import { opacify } from 'polished';
 
 interface Props {
   description: RentDescription[];
@@ -38,11 +39,14 @@ const StyledSubHeader = styled('h4')({
   fontSize: '0.95rem',
 });
 
-const StyledSinglePeriod = styled('li')({
+const StyledSinglePeriod = styled('li')(({theme}) => ({
   marginBottom: '10px',
   paddingBottom: '10px',
-  borderBottom: '1px solid #fbfbfb',
-});
+  border: `1px solid ${opacify(0.5, theme.colors.border.primary)}`,
+  boxShadow: theme.shadows.soft,
+  borderRadius: theme.spacing * 2,
+  padding: theme.spacing * 2,
+}));
 
 const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
   marginBottom: '10px',

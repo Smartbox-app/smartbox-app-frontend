@@ -6,6 +6,7 @@ declare module 'styled-components' {
     shadows: {
       primary: string;
       box: string;
+      soft: string;
     };
     radius: {
       outerSurface: number;

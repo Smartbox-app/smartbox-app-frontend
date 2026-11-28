@@ -15,6 +15,7 @@ import { useGetMyDetailsQuery } from 'src/queries';
 import { isUser } from 'src/utils/role-check';
 
 import { KsmGateButton } from '../Action/KsmGateButton';
+import { opacify } from 'polished';
 
 interface Props {
   gate: RentGate;
@@ -22,15 +23,17 @@ interface Props {
   disabled?: boolean;
 }
 
-const StyledGateContainer = styled.div`
-  border-left: 4px solid ${({ theme }) => theme.colors.primary};
-  padding-left: 16px;
-  padding-right: 16px;
-  text-align: center;
-  @media (min-width: 768px) {
-    text-align: left;
+const StyledGateContainer = styled('div')(({ theme }) => ({
+  border: `1px solid ${theme.colors.primary}`,
+  borderLeft: `4px solid ${opacify(0.5, theme.colors.primary)}`,
+  boxShadow: theme.shadows.soft,
+  padding: theme.spacing * 4,
+  borderRadius: theme.spacing * 2,
+  textAlign: 'center',
+  '@media (min-width: 768px)': {
+    textAlign: 'left',
   }
-`;
+}));
 
 const StyledGateDescription = styled.p`
   margin: 10px 0;
