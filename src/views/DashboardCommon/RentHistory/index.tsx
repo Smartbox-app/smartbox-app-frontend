@@ -2,6 +2,8 @@ import { isAfter, isBefore } from 'date-fns';
 import { useMemo } from 'react';
 import styled from 'styled-components';
 
+import { opacify } from 'polished';
+
 import { PeriodEntity, RentDescription, RentPaymentType } from 'smartbox-types';
 import { Alert } from 'src/components/Common';
 import { RentAttachedFileButton } from 'src/components/Common/RentAttachedFileButton';
@@ -38,11 +40,14 @@ const StyledSubHeader = styled('h4')({
   fontSize: '0.95rem',
 });
 
-const StyledSinglePeriod = styled('li')({
+const StyledSinglePeriod = styled('li')(({theme}) => ({
   marginBottom: '10px',
   paddingBottom: '10px',
-  borderBottom: '1px solid #fbfbfb',
-});
+  border: `1px solid ${opacify(0.5, theme.colors.border.primary)}`,
+  boxShadow: theme.shadows.soft,
+  borderRadius: theme.spacing * 2,
+  padding: theme.spacing * 2,
+}));
 
 const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
   marginBottom: '10px',

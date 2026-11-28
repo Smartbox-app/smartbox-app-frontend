@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 
+import { opacify } from 'polished';
+
 import { Coordinate, RentGate } from 'smartbox-types';
 import { modal } from 'src/actions';
 import { Button, Spinner } from 'src/components/Branded';
@@ -22,15 +24,17 @@ interface Props {
   disabled?: boolean;
 }
 
-const StyledGateContainer = styled.div`
-  border-left: 4px solid ${({ theme }) => theme.colors.primary};
-  padding-left: 16px;
-  padding-right: 16px;
-  text-align: center;
-  @media (min-width: 768px) {
-    text-align: left;
+const StyledGateContainer = styled('div')(({ theme }) => ({
+  border: `1px solid ${theme.colors.primary}`,
+  borderLeft: `4px solid ${opacify(0.5, theme.colors.primary)}`,
+  boxShadow: theme.shadows.soft,
+  padding: theme.spacing * 4,
+  borderRadius: theme.spacing * 2,
+  textAlign: 'center',
+  '@media (min-width: 768px)': {
+    textAlign: 'left',
   }
-`;
+}));
 
 const StyledGateDescription = styled.p`
   margin: 10px 0;

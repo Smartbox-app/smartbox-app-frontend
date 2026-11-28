@@ -17,6 +17,7 @@ const CustomThemeProvider = ({ children }: Props) => {
       shadows: {
         primary: '0 16px 32px 0 rgba(178, 178, 178, 0.1)',
         box: '0 4px 8px 0 rgba(0, 0, 0, 0.1)',
+        soft: '0 8px 12px -6px rgba(0, 0, 0, 0.1)',
       },
       radius: {
         outerSurface: 20,
