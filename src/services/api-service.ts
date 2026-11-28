@@ -84,6 +84,16 @@ export default class ApiService {
     this.url = await getUrl();
   };
 
+  static settleCookieEpoch = async () => {
+    if (Capacitor.isNativePlatform()) return;
+    try {
+      if (!this.url) await this.setUrl();
+      await fetch(`${this.url}auth/cookie-epoch`, { credentials: 'include' });
+    } catch {
+      // A failed wipe must not keep the app from opening.
+    }
+  };
+
   static withLanguage = (headers: { [key: string]: string }) => {
     headers.lang = currentAppLanguage();
     return headers;
