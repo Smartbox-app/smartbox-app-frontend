@@ -2,6 +2,8 @@ import { isAfter, isBefore } from 'date-fns';
 import { useMemo } from 'react';
 import styled from 'styled-components';
 
+import { opacify } from 'polished';
+
 import { PeriodEntity, RentDescription, RentPaymentType } from 'smartbox-types';
 import { Alert } from 'src/components/Common';
 import { RentAttachedFileButton } from 'src/components/Common/RentAttachedFileButton';
@@ -14,7 +16,6 @@ import {
 } from 'src/utils/rent-agreement';
 
 import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
-import { opacify } from 'polished';
 
 interface Props {
   description: RentDescription[];

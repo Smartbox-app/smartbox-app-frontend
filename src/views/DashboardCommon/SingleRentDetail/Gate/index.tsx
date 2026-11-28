@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 
+import { opacify } from 'polished';
+
 import { Coordinate, RentGate } from 'smartbox-types';
 import { modal } from 'src/actions';
 import { Button, Spinner } from 'src/components/Branded';
@@ -15,7 +17,6 @@ import { useGetMyDetailsQuery } from 'src/queries';
 import { isUser } from 'src/utils/role-check';
 
 import { KsmGateButton } from '../Action/KsmGateButton';
-import { opacify } from 'polished';
 
 interface Props {
   gate: RentGate;
