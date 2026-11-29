@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 import styled, { DefaultTheme } from 'styled-components';
@@ -86,12 +86,12 @@ const StyledOptionSize = styled('div')<{
   lineHeight: '22px',
 }));
 
-const StyledBoxTopData = styled('div')(({ theme }) => ({
+const StyledBoxTopData = styled('div')({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
   width: '100%',
-}));
+});
 
 const StyledCardBottom = styled('div')(({ theme }) => ({
   display: 'flex',
