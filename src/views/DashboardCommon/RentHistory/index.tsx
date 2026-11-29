@@ -2,11 +2,10 @@ import { isAfter, isBefore } from 'date-fns';
 import { useMemo } from 'react';
 import styled from 'styled-components';
 
-import { opacify } from 'polished';
-
 import { PeriodEntity, RentDescription, RentPaymentType } from 'smartbox-types';
 import { Alert } from 'src/components/Common';
 import { RentAttachedFileButton } from 'src/components/Common/RentAttachedFileButton';
+import { Card } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { dateOnly } from 'src/utils/format-date';
 import { formatPrice } from 'src/utils/format-price';
@@ -40,14 +39,15 @@ const StyledSubHeader = styled('h4')({
   fontSize: '0.95rem',
 });
 
-const StyledSinglePeriod = styled('li')(({theme}) => ({
-  marginBottom: '10px',
-  paddingBottom: '10px',
-  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
-  boxShadow: theme.shadows.soft,
-  borderRadius: theme.spacing * 2,
-  padding: theme.spacing * 4,
-}));
+const StyledSinglePeriod = styled(Card)({
+  marginBottom: 10,
+  cursor: 'default',
+  alignItems: 'stretch',
+  justifyContent: 'flex-start',
+  minHeight: 0,
+  height: 'auto',
+  flex: 'none',
+});
 
 const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
   marginBottom: '10px',
@@ -107,8 +107,7 @@ export const RentHistory = ({
           <strong>{dateOnly(decisionFinishAt)}</strong>
         </Alert>
       ) : null}
-      <ul>
-        {description.map((line, index) => {
+      {description.map((line, index) => {
           const resolvedAgreement = resolveRentAgreementForDescriptionLine(
             line,
             periods,
@@ -242,8 +241,7 @@ export const RentHistory = ({
               ) : null}
             </StyledSinglePeriod>
           );
-        })}
-      </ul>
+      })}
     </>
   );
 };
