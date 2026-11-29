@@ -20,7 +20,6 @@ const StyledCounter = styled('div')<{ disabled?: boolean }>(({ theme }) => ({
   padding: theme.spacing * 4,
   background: theme.colors.secondary,
   color: getColorForBackground(theme.colors.secondary),
-  position: 'absolute',
   top: theme.spacing * 4,
   left: theme.spacing * 4,
   gap: theme.spacing * 1,
