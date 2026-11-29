@@ -25,29 +25,69 @@ interface Props {
   isOpenEnded?: boolean;
 }
 
-const StyledPeriodHeader = styled('h4')({
-  color: '#333',
+const StyledPeriodHeader = styled('h4')(({ theme }) => ({
+  color: theme.colors.text.primary,
   fontWeight: 700,
   fontSize: '1rem',
   margin: 0,
-});
+}));
 
-const StyledSubHeader = styled('h4')({
-  color: '#333',
+const StyledSubHeader = styled('h4')(({ theme }) => ({
+  color: theme.colors.text.primary,
   fontWeight: 700,
-  margin: '10px 0',
+  margin: 0,
   fontSize: '0.95rem',
-});
+}));
 
-const StyledSinglePeriod = styled(Card)({
-  marginBottom: 10,
+const StyledSinglePeriod = styled(Card)(({ theme }) => ({
+  marginBottom: theme.spacing * 3,
   cursor: 'default',
   alignItems: 'stretch',
   justifyContent: 'flex-start',
   minHeight: 0,
   height: 'auto',
   flex: 'none',
-});
+  border: `1px solid ${theme.colors.border.primary}`,
+  borderLeft: `4px solid ${theme.colors.primary}`,
+}));
+
+const PeriodHead = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'flex-start',
+  justifyContent: 'space-between',
+  gap: theme.spacing * 3,
+  width: '100%',
+}));
+
+const PeriodMeta = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing,
+  minWidth: 0,
+}));
+
+const PeriodPrice = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  flexShrink: 0,
+  gap: theme.spacing,
+  span: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+  },
+  strong: {
+    fontWeight: 700,
+    color: theme.colors.primary,
+    fontSize: '1.05rem',
+  },
+}));
+
+const PeriodPayment = styled('p')(({ theme }) => ({
+  margin: 0,
+  color: theme.colors.text.secondary,
+  fontSize: '0.9rem',
+}));
 
 const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
   marginBottom: '10px',
@@ -67,7 +107,6 @@ const StyledSingleAddon = styled('li')(({ theme }) => ({
 
 const StyledRentAgreementButton = styled('div')({
   display: 'flex',
-  padding: '16px 0',
 });
 
 const AttachedFileButtonContainer = styled('div')({
@@ -122,11 +161,31 @@ export const RentHistory = ({
 
           return (
             <StyledSinglePeriod key={index}>
-              <StyledPeriodHeader>
-                {line.finishAt && !isOpenEnded
-                  ? `${dateOnly(line.startAt)} - ${dateOnly(line.finishAt)}`
-                  : dateOnly(line.startAt)}
-              </StyledPeriodHeader>
+              <PeriodHead>
+                <PeriodMeta>
+                  <StyledPeriodHeader>
+                    {line.finishAt && !isOpenEnded
+                      ? `${dateOnly(line.startAt)} - ${dateOnly(line.finishAt)}`
+                      : dateOnly(line.startAt)}
+                  </StyledPeriodHeader>
+                  {isOpenEnded ? null : (
+                    <PeriodPayment>
+                      {__('application.paymentType')} -{' '}
+                      {line.paymentType || paymentType
+                        ? __(
+                            getPaymentTypeLabel(
+                              (line.paymentType || paymentType)!,
+                            ),
+                          )
+                        : null}
+                    </PeriodPayment>
+                  )}
+                </PeriodMeta>
+                <PeriodPrice>
+                  <span>{__('application.price')}</span>
+                  <strong>{formatPrice(Number(line.cost))}</strong>
+                </PeriodPrice>
+              </PeriodHead>
               {hasViewableAgreementPeriod(line, periods) ? (
                 <StyledRentAgreementButton>
                   <RentAgreementButton
@@ -137,20 +196,6 @@ export const RentHistory = ({
                   />
                 </StyledRentAgreementButton>
               ) : null}
-
-              <p>
-                {__('application.price')} - {formatPrice(Number(line.cost))}
-              </p>
-              {isOpenEnded ? null : (
-                <p>
-                  {__('application.paymentType')} -{' '}
-                  {line.paymentType || paymentType
-                    ? __(
-                        getPaymentTypeLabel((line.paymentType || paymentType)!),
-                      )
-                    : null}
-                </p>
-              )}
 
               {selectedAddons.length > 0 ? (
                 <div>
