@@ -23,33 +23,56 @@ interface Props {
   disabled?: boolean;
 }
 
-const StyledGateContainer = styled(Card)({
+const StyledGateContainer = styled(Card)(({ theme }) => ({
   cursor: 'default',
   alignItems: 'stretch',
   justifyContent: 'flex-start',
   minHeight: 0,
   height: 'auto',
   flex: 'none',
-  textAlign: 'center',
-  '@media (min-width: 768px)': {
-    textAlign: 'left',
-  },
-});
+  textAlign: 'left',
+  border: `1px solid ${theme.colors.border.primary}`,
+  borderLeft: `4px solid ${theme.colors.primary}`,
+}));
 
-const StyledGateDescription = styled.p`
-  margin: 10px 0;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-  @media (min-width: 768px) {
-    text-align: left;
-    justify-content: flex-start;
-  }
-  .gate-info-icon {
-    margin-right: 8px;
-  }
-`;
+const GateLayout = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: theme.spacing * 3,
+  width: '100%',
+  '@media (min-width: 768px)': {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+}));
+
+const GateCopy = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing * 2,
+  minWidth: 0,
+}));
+
+const GateTitle = styled('h4')(({ theme }) => ({
+  margin: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing * 2,
+  fontWeight: 700,
+  color: theme.colors.text.primary,
+}));
+
+const StyledGateDescription = styled('p')(({ theme }) => ({
+  margin: 0,
+  display: 'flex',
+  alignItems: 'center',
+  color: theme.colors.text.secondary,
+  '.gate-info-icon': {
+    marginRight: theme.spacing * 2,
+  },
+}));
 
 const Gate = ({ gate, disabled = false }: Props) => {
   const dispatch = useDispatch();
@@ -163,23 +186,26 @@ const Gate = ({ gate, disabled = false }: Props) => {
   const gateButton = (
     <StyledGateContainer>
       {loading && <Spinner overlay halfTransparent />}
-      <h4>
-        <span className="fa fa-sign-in" /> {gate.name}
-      </h4>
-      {gate.description && (
-        <StyledGateDescription>
-          <span className="fa fa-info-circle gate-info-icon" />{' '}
-          {gate.description}
-        </StyledGateDescription>
-      )}
-      {gate.controlled && (
-        <div className="slide-to-open">
-          {gate.passcode ? (
+      <GateLayout>
+        <GateCopy>
+          <GateTitle>
+            <span className="fa fa-sign-in" />
+            {gate.name}
+          </GateTitle>
+          {gate.description && (
+            <StyledGateDescription>
+              <span className="fa fa-info-circle gate-info-icon" />
+              {gate.description}
+            </StyledGateDescription>
+          )}
+          {gate.controlled && gate.passcode ? (
             <p>
               <span className="fa fa-lock" /> {__('application.passcodeGate')}:{' '}
               <strong>{gate.passcode}</strong>
             </p>
           ) : null}
+        </GateCopy>
+        {gate.controlled && (
           <ButtonsContainer left>
             {gate.version === 2 ? (
               <KsmGateButton
@@ -198,8 +224,8 @@ const Gate = ({ gate, disabled = false }: Props) => {
               />
             )}
           </ButtonsContainer>
-        </div>
-      )}
+        )}
+      </GateLayout>
     </StyledGateContainer>
   );
 
