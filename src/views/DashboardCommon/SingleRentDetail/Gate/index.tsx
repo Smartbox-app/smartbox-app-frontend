@@ -4,13 +4,12 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 
-import { opacify } from 'polished';
-
 import { Coordinate, RentGate } from 'smartbox-types';
 import { modal } from 'src/actions';
 import { Button, Spinner } from 'src/components/Branded';
 import { OpenGateByForceModal } from 'src/components/Common/OpenGateByForceModal';
 import { ButtonsContainer } from 'src/components/Layout';
+import { Card } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { useOpenGateMutation } from 'src/mutations';
 import { useGetMyDetailsQuery } from 'src/queries';
@@ -24,18 +23,18 @@ interface Props {
   disabled?: boolean;
 }
 
-const StyledGateContainer = styled('div')(({ theme }) => ({
-  borderLeft: `4px solid ${theme.colors.primary}`,
-  border: `1px solid ${opacify(0.5, theme.colors.primary)}`,
-
-  boxShadow: theme.shadows.soft,
-  padding: theme.spacing * 4,
-  borderRadius: theme.spacing * 2,
+const StyledGateContainer = styled(Card)({
+  cursor: 'default',
+  alignItems: 'stretch',
+  justifyContent: 'flex-start',
+  minHeight: 0,
+  height: 'auto',
+  flex: 'none',
   textAlign: 'center',
   '@media (min-width: 768px)': {
     textAlign: 'left',
   },
-}));
+});
 
 const StyledGateDescription = styled.p`
   margin: 10px 0;
