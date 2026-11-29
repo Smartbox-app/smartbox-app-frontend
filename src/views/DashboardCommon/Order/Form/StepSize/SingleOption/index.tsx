@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router';
 import styled, { DefaultTheme } from 'styled-components';
@@ -9,9 +9,7 @@ import { Spinner } from 'src/components/Branded';
 import { Card } from 'src/components/ui';
 import { history } from 'src/history';
 import { ApplicationState } from 'src/reducers';
-import {
-  getColorForBackground,
-} from 'src/utils/color';
+import { getColorForBackground } from 'src/utils/color';
 import { PriceInfo } from 'src/views/DashboardCommon/Order/Form/StepSize/PriceInfo';
 
 import { LeftCounter } from './components/LeftCounter';
@@ -67,7 +65,6 @@ const StyledOptionSize = styled('div')<{
   active?: boolean;
   disabled?: boolean;
 }>(({ theme, active, disabled }) => ({
-  position: 'absolute',
   minWidth: theme.spacing * 8,
   height: theme.spacing * 10,
   top: theme.spacing * 4,
@@ -86,8 +83,15 @@ const StyledOptionSize = styled('div')<{
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  lineHeight: '22px'
+  lineHeight: '22px',
 }));
+
+const StyledBoxTopData = styled('div')({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+});
 
 const StyledCardBottom = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -136,16 +140,18 @@ const SingleOption = ({ singleOptionData, disable }: Props) => {
           active={selected}
         >
           <Content>
-            <StyledOptionSize
-              active={selected}
-              disabled={!singleOptionData.available || disable}
-            >
-              {singleOptionData.name}
-            </StyledOptionSize>
-            <LeftCounter
-              option={singleOptionData}
-              disabled={!singleOptionData.available || disable}
-            />
+            <StyledBoxTopData>
+              <StyledOptionSize
+                active={selected}
+                disabled={!singleOptionData.available || disable}
+              >
+                {singleOptionData.name}
+              </StyledOptionSize>
+              <LeftCounter
+                option={singleOptionData}
+                disabled={!singleOptionData.available || disable}
+              />
+            </StyledBoxTopData>
             <input
               name={singleOptionData.name}
               type="radio"
@@ -165,7 +171,10 @@ const SingleOption = ({ singleOptionData, disable }: Props) => {
                 disabled={!singleOptionData.available || disable}
                 active={selected}
               />
-              <OptionActions option={singleOptionData} onSelectOption={selectOption}/>
+              <OptionActions
+                option={singleOptionData}
+                onSelectOption={selectOption}
+              />
             </StyledCardBottom>
           </Content>
         </Card>

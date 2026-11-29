@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { DefaultTheme } from 'styled-components';
 
 import { BoxGroupUserRes } from 'smartbox-types';
 import { useFileStorage } from 'src/hooks/useFileStorage';
@@ -8,11 +8,14 @@ export type OptionImageProps = {
   option: BoxGroupUserRes;
 };
 
-const StyledOptionWrapper = styled('div')(({ theme }) => ({
+const StyledOptionWrapper = styled('div')(({ theme, $isDisabled }: { theme: DefaultTheme, $isDisabled: boolean }) => ({
   padding: theme.spacing * 2.5,
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
+  opacity: $isDisabled ? 0.7 : 1,
+  filter: $isDisabled ? 'grayscale(100%)' : 'none',
+  zIndex: -1
 }));
 
 const StyledPlaceholder = styled('div')(({ theme }) => ({
@@ -34,7 +37,7 @@ export const OptionImage = ({ option }: OptionImageProps) => {
   return (
     <>
       {option.image ? (
-        <StyledOptionWrapper>
+        <StyledOptionWrapper $isDisabled={!option.available}>
           <img
             src={getAssetPath('box-group', option.image)}
             alt={option.name}
