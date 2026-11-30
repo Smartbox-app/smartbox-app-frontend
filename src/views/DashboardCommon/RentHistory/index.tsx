@@ -14,8 +14,9 @@ import {
   resolveRentAgreementForDescriptionLine,
 } from 'src/utils/rent-agreement';
 
-import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
 import { ButtonsContainer } from 'src/components/Layout';
+
+import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
 
 interface Props {
   description: RentDescription[];
@@ -46,9 +47,9 @@ const DetailsList = styled('ul')({
   padding: 0,
 });
 
-const StyledCard = styled(Card)(({ theme }) => ({
+const StyledCard = styled(Card)({
   minHeight: 0,
-}));
+});
 
 const DetailsRow = styled('li')(({ theme }) => ({
   fontSize: 14,
