@@ -49,6 +49,7 @@ const DetailsList = styled('ul')({
 
 const StyledCard = styled(Card)({
   minHeight: 0,
+  cursor: 'default',
 });
 
 const DetailsRow = styled('li')(({ theme }) => ({

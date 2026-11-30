@@ -19,6 +19,7 @@ const StyledRow = styled.div<{ $columns: string }>`
   font-size: 14px;
   padding: ${(props) => props.theme.spacing * 4}px;
   border-bottom: 1px solid #fbfbfb;
+  border-radius: ${(props) => props.theme.spacing * 2}px;
   display: block;
 
   &:nth-child(odd) {
@@ -49,8 +50,8 @@ const Row = ({
     <LabelArea>
       {left}
       <span>
-        {label ? `${__(label)}:` : null}
-        {rawLabel ? `${rawLabel}:` : null}
+        {label ? `${__(label)}` : null}
+        {rawLabel ? `${rawLabel}` : null}
       </span>
     </LabelArea>
     <strong className="row-content">{content || __('application.lack')}</strong>
