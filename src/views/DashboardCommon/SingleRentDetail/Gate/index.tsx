@@ -32,7 +32,6 @@ const StyledGateContainer = styled(Card)(({ theme }) => ({
   flex: 'none',
   textAlign: 'left',
   border: `1px solid ${theme.colors.border.primary}`,
-  borderLeft: `4px solid ${theme.colors.primary}`,
 }));
 
 const GateLayout = styled('div')(({ theme }) => ({
