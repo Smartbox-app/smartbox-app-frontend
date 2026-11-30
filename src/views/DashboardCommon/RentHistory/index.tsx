@@ -110,7 +110,7 @@ export const RentHistory = ({
           <strong>{dateOnly(decisionFinishAt)}</strong>
         </Alert>
       ) : null}
-      {description.map((line, index) => {
+      {[...description].reverse().map((line, index) => {
         const resolvedAgreement = resolveRentAgreementForDescriptionLine(
           line,
           periods,
