@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { PeriodEntity, RentDescription, RentPaymentType } from 'smartbox-types';
 import { Alert } from 'src/components/Common';
 import { RentAttachedFileButton } from 'src/components/Common/RentAttachedFileButton';
-import { Card } from 'src/components/ui';
+import { Card, Header } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { dateOnly } from 'src/utils/format-date';
 import { formatPrice } from 'src/utils/format-price';
@@ -13,6 +13,8 @@ import {
   hasViewableAgreementPeriod,
   resolveRentAgreementForDescriptionLine,
 } from 'src/utils/rent-agreement';
+
+import { ButtonsContainer } from 'src/components/Layout';
 
 import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
 
@@ -25,20 +27,6 @@ interface Props {
   isOpenEnded?: boolean;
 }
 
-const StyledPeriodHeader = styled('h4')(({ theme }) => ({
-  color: theme.colors.text.primary,
-  fontWeight: 700,
-  fontSize: '1rem',
-  margin: 0,
-}));
-
-const StyledSubHeader = styled('h4')(({ theme }) => ({
-  color: theme.colors.text.primary,
-  fontWeight: 700,
-  margin: 0,
-  fontSize: '0.95rem',
-}));
-
 const StyledSinglePeriod = styled(Card)(({ theme }) => ({
   marginBottom: theme.spacing * 3,
   cursor: 'default',
@@ -48,69 +36,45 @@ const StyledSinglePeriod = styled(Card)(({ theme }) => ({
   height: 'auto',
   flex: 'none',
   border: `1px solid ${theme.colors.border.primary}`,
-  borderLeft: `4px solid ${theme.colors.primary}`,
 }));
 
-const PeriodHead = styled('div')(({ theme }) => ({
+const DetailsList = styled('ul')({
+  listStyle: 'none',
   display: 'flex',
-  alignItems: 'flex-start',
-  justifyContent: 'space-between',
-  gap: theme.spacing * 3,
+  flexDirection: 'column',
   width: '100%',
-}));
-
-const PeriodMeta = styled('div')(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing,
-  minWidth: 0,
-}));
-
-const PeriodPrice = styled('div')(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-end',
-  flexShrink: 0,
-  gap: theme.spacing,
-  span: {
-    fontSize: 12,
-    color: theme.colors.text.secondary,
-  },
-  strong: {
-    fontWeight: 700,
-    color: theme.colors.primary,
-    fontSize: '1.05rem',
-  },
-}));
-
-const PeriodPayment = styled('p')(({ theme }) => ({
   margin: 0,
-  color: theme.colors.text.secondary,
-  fontSize: '0.9rem',
-}));
+  padding: 0,
+});
 
-const StyledSinglePaymentPeriod = styled('li')(({ theme }) => ({
-  marginBottom: '10px',
-  paddingLeft: 10,
-  fontSize: '0.9rem',
-  borderLeft: `5px solid ${theme.colors.primary}`,
-}));
+const StyledCard = styled(Card)({
+  minHeight: 0,
+  cursor: 'default',
+});
 
-const StyledSingleAddon = styled('li')(({ theme }) => ({
-  marginBottom: '10px',
-  paddingLeft: 10,
-  borderLeft: `5px solid ${theme.colors.secondary}`,
+const DetailsRow = styled('li')(({ theme }) => ({
+  fontSize: 14,
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-start',
+  gap: 4,
+  borderBottom: `1px solid ${theme.colors.border.secondary}`,
+  padding: `${theme.spacing * 2}px 0`,
+  '&:last-child': {
+    borderBottom: 'none',
+    paddingBottom: 0,
+  },
+  '&:first-child': {
+    paddingTop: 0,
+  },
 }));
+
+const RowPrice = styled('div')({
+  fontSize: 14,
+  fontWeight: 300,
+});
 
 const StyledRentAgreementButton = styled('div')({
   display: 'flex',
-});
-
-const AttachedFileButtonContainer = styled('div')({
-  padding: '8px 0',
 });
 
 const getPaymentTypeLabel = (type: RentPaymentType) => {
@@ -146,105 +110,99 @@ export const RentHistory = ({
           <strong>{dateOnly(decisionFinishAt)}</strong>
         </Alert>
       ) : null}
-      {description.map((line, index) => {
-          const resolvedAgreement = resolveRentAgreementForDescriptionLine(
-            line,
-            periods,
-          );
+      {[...description].reverse().map((line, index) => {
+        const resolvedAgreement = resolveRentAgreementForDescriptionLine(
+          line,
+          periods,
+        );
 
-          const selectedAddons = (line.addons ?? []).filter(
-            (addon) =>
-              addon.selectedVariantId ||
-              addon.selectedVariantName ||
-              addon.file,
-          );
+        const selectedAddons = (line.addons ?? []).filter(
+          (addon) =>
+            addon.selectedVariantId || addon.selectedVariantName || addon.file,
+        );
 
-          return (
-            <StyledSinglePeriod key={index}>
-              <PeriodHead>
-                <PeriodMeta>
-                  <StyledPeriodHeader>
-                    {line.finishAt && !isOpenEnded
-                      ? `${dateOnly(line.startAt)} - ${dateOnly(line.finishAt)}`
-                      : dateOnly(line.startAt)}
-                  </StyledPeriodHeader>
-                  {isOpenEnded ? null : (
-                    <PeriodPayment>
-                      {__('application.paymentType')} -{' '}
-                      {line.paymentType || paymentType
-                        ? __(
-                            getPaymentTypeLabel(
-                              (line.paymentType || paymentType)!,
-                            ),
-                          )
-                        : null}
-                    </PeriodPayment>
-                  )}
-                </PeriodMeta>
-                <PeriodPrice>
-                  <span>{__('application.price')}</span>
-                  <strong>{formatPrice(Number(line.cost))}</strong>
-                </PeriodPrice>
-              </PeriodHead>
-              {hasViewableAgreementPeriod(line, periods) ? (
-                <StyledRentAgreementButton>
-                  <RentAgreementButton
-                    rentId={rentId}
-                    periodIndex={index}
-                    documentId={resolvedAgreement.documentId}
-                    agreement={resolvedAgreement.agreement}
-                  />
-                </StyledRentAgreementButton>
-              ) : null}
-
-              {selectedAddons.length > 0 ? (
-                <div>
-                  <StyledSubHeader>
-                    {__('application.selectedAddons')}
-                  </StyledSubHeader>
-                  <ul>
-                    {selectedAddons.map((addon) => (
-                      <StyledSingleAddon key={addon.id}>
-                        <div>
-                          <strong>{addon.name}</strong>
-                          {typeof addon.price === 'number' &&
-                          addon.selectedVariantName ? (
-                            <>
-                              {' '}
-                              - {addon.selectedVariantName} -{' '}
-                              {formatPrice(Number(addon.price))}
-                            </>
-                          ) : null}
-                        </div>
-
-                        {addon.acceptance ? (
-                          <p>
-                            {addon.acceptance} -{' '}
-                            <strong>
-                              {addon.accepted
-                                ? __('application.yes')
-                                : __('application.no')}
-                            </strong>
-                          </p>
-                        ) : null}
-                        {addon.file ? (
-                          <AttachedFileButtonContainer>
-                            <RentAttachedFileButton
-                              rentId={rentId}
-                              fileName={addon.file}
-                            />
-                          </AttachedFileButtonContainer>
-                        ) : null}
-                      </StyledSingleAddon>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {isOpenEnded ||
-              line.paymentType === RentPaymentType.Installments ? (
-                <>
-                  <StyledSubHeader>{__('application.periods')}</StyledSubHeader>
-                  <ul>
+        return (
+          <StyledSinglePeriod key={index}>
+            <Header variant="h2">
+              {line.finishAt && !isOpenEnded
+                ? `${dateOnly(line.startAt)} - ${dateOnly(line.finishAt)}`
+                : dateOnly(line.startAt)}
+            </Header>
+            {hasViewableAgreementPeriod(line, periods) ? (
+              <StyledRentAgreementButton>
+                <RentAgreementButton
+                  rentId={rentId}
+                  periodIndex={index}
+                  documentId={resolvedAgreement.documentId}
+                  agreement={resolvedAgreement.agreement}
+                />
+              </StyledRentAgreementButton>
+            ) : null}
+            <StyledCard hovered>
+              <DetailsList>
+                {isOpenEnded ? null : (
+                  <DetailsRow>
+                    <Header variant="h3">
+                      {__('application.paymentType')}
+                    </Header>
+                    {line.paymentType || paymentType ? (
+                      <strong>
+                        {__(
+                          getPaymentTypeLabel(
+                            (line.paymentType || paymentType)!,
+                          ),
+                        )}
+                      </strong>
+                    ) : null}
+                  </DetailsRow>
+                )}
+                <DetailsRow>
+                  <Header variant="h3">{__('application.price')}</Header>
+                  <RowPrice>
+                    <strong>{formatPrice(Number(line.cost))}</strong>
+                  </RowPrice>
+                </DetailsRow>
+                {selectedAddons.map((addon) => (
+                  <DetailsRow key={addon.id}>
+                    <div>
+                      <Header variant="h3">{addon.name}</Header>
+                      {addon.selectedVariantName ? (
+                        <strong>{addon.selectedVariantName}</strong>
+                      ) : null}
+                    </div>
+                    {typeof addon.price === 'number' ? (
+                      <RowPrice>
+                        <strong>{formatPrice(Number(addon.price))}</strong>
+                      </RowPrice>
+                    ) : null}
+                    {addon.acceptance ? (
+                      <p>
+                        {addon.acceptance} -{' '}
+                        <strong>
+                          {addon.accepted
+                            ? __('application.yes')
+                            : __('application.no')}
+                        </strong>
+                      </p>
+                    ) : null}
+                    <ButtonsContainer>
+                      {addon.file ? (
+                        <RentAttachedFileButton
+                          rentId={rentId}
+                          fileName={addon.file}
+                        />
+                      ) : null}
+                    </ButtonsContainer>
+                  </DetailsRow>
+                ))}
+              </DetailsList>
+            </StyledCard>
+            {isOpenEnded ||
+            line.paymentType === RentPaymentType.Installments ? (
+              <>
+                <Header variant="h2">{__('application.periods')}</Header>
+                <StyledCard hovered>
+                  <DetailsList>
                     {sortedPeriods
                       .filter((period) => {
                         if (isOpenEnded) return true;
@@ -259,33 +217,40 @@ export const RentHistory = ({
                           new Date(line.finishAt),
                         );
                       })
-                      .map((period, index) => {
+                      .map((period, periodIndex) => {
                         return (
-                          <StyledSinglePaymentPeriod
-                            key={`${String(period.startAt)}-${String(period.finishAt)}-${index}`}
+                          <DetailsRow
+                            key={`${String(period.startAt)}-${String(period.finishAt)}-${periodIndex}`}
                           >
-                            {dateOnly(period.startAt)} -{' '}
-                            {dateOnly(period.finishAt)} -{' '}
-                            <strong>{formatPrice(period.value)}</strong> -{' '}
-                            {period.paid ? (
-                              __('application.periodPaid')
-                            ) : (
-                              <>
-                                {__('application.periodUnpaid')} (
-                                {__('application.periodPaymentTo', {
-                                  date: dateOnly(period.paymentTo),
-                                })}
-                                )
-                              </>
-                            )}
-                          </StyledSinglePaymentPeriod>
+                            <Header variant="h3">
+                              {dateOnly(period.startAt)} -{' '}
+                              {dateOnly(period.finishAt)}
+                            </Header>
+                            <RowPrice>
+                              <strong>{formatPrice(period.value)}</strong>
+                            </RowPrice>
+                            <span>
+                              {period.paid ? (
+                                __('application.periodPaid')
+                              ) : (
+                                <>
+                                  {__('application.periodUnpaid')} (
+                                  {__('application.periodPaymentTo', {
+                                    date: dateOnly(period.paymentTo),
+                                  })}
+                                  )
+                                </>
+                              )}
+                            </span>
+                          </DetailsRow>
                         );
                       })}
-                  </ul>
-                </>
-              ) : null}
-            </StyledSinglePeriod>
-          );
+                  </DetailsList>
+                </StyledCard>
+              </>
+            ) : null}
+          </StyledSinglePeriod>
+        );
       })}
     </>
   );
