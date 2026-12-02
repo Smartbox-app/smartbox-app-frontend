@@ -36,6 +36,8 @@ PODS:
     - Capacitor
   - CapacitorSplashScreen (8.0.1):
     - Capacitor
+  - CapgoCapacitorNativeBiometric (7.1.13):
+    - Capacitor
   - CapgoCapacitorSocialLogin (8.3.9):
     - Alamofire (~> 5.10.2)
     - Capacitor
@@ -88,6 +90,7 @@ DEPENDENCIES:
   - "CapacitorGeolocation (from `../../node_modules/@capacitor/geolocation`)"
   - "CapacitorPreferences (from `../../node_modules/@capacitor/preferences`)"
   - "CapacitorSplashScreen (from `../../node_modules/@capacitor/splash-screen`)"
+  - "CapgoCapacitorNativeBiometric (from `../../node_modules/@capgo/capacitor-native-biometric`)"
   - "CapgoCapacitorSocialLogin (from `../../node_modules/@capgo/capacitor-social-login`)"
 
 SPEC REPOS:
@@ -133,6 +136,8 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/preferences"
   CapacitorSplashScreen:
     :path: "../../node_modules/@capacitor/splash-screen"
+  CapgoCapacitorNativeBiometric:
+    :path: "../../node_modules/@capgo/capacitor-native-biometric"
   CapgoCapacitorSocialLogin:
     :path: "../../node_modules/@capgo/capacitor-social-login"
 
@@ -151,6 +156,7 @@ SPEC CHECKSUMS:
   CapacitorGeolocation: a2009727714adfa58bf093300b15856aa59e4b7a
   CapacitorPreferences: 0fa33b3affebf12d96358b491ed7c2b39bec3270
   CapacitorSplashScreen: 1281f7df4d9b4a72bccab8d03e6b2bbd17dff122
+  CapgoCapacitorNativeBiometric: 20ce115dc65be809242ecc76456c0c146ebccc1d
   CapgoCapacitorSocialLogin: 5b7806010b81386368d511ff4117d65190a48d7b
   FBAEMKit: fbb0a50e13109400d0615e7630a0db26ec6b8206
   FBSDKCoreKit: 0063014b3b1f7e975e70b60232b0cf8003839746
@@ -167,6 +173,6 @@ SPEC CHECKSUMS:
   PromisesSwift: 217dea0fd5d2ad65222a109c48698add13cc1c5b
   RecaptchaInterop: 11e0b637842dfb48308d242afc3f448062325aba
 
-PODFILE CHECKSUM: c777e36e1f9203d42a2cf65b8b14a84fd7c5e290
+PODFILE CHECKSUM: a07164f3856f2f267c3e6d22dcc649c3fe477bda
 
 COCOAPODS: 1.16.2

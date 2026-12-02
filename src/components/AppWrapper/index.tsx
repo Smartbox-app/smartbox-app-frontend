@@ -22,6 +22,7 @@ import { useLogoutMutation } from 'src/mutations/useLogoutMutation';
 import { useUpdateMyLangMutation } from 'src/mutations/useUpdateMyLangMutation';
 import { useGetVersionQuery, useGetMyDetailsQuery } from 'src/queries';
 import { queryClient } from 'src/query-client';
+import { clearNativeAuth, offerBiometric } from 'src/services/biometric-session';
 import SessionService from 'src/services/session-service';
 import { withAttributionSearch } from 'src/utils/attribution-params';
 import { reloadForNewVersion } from 'src/utils/reload-without-service-worker';
@@ -29,6 +30,7 @@ import { scrollTop } from 'src/utils/scroll-top';
 
 import { AppOutdatedModal } from './components/AppOutdatedModal';
 import { AppMaintenanceModal } from './components/AppMaintenanceModal';
+import { BiometricOfferModal } from './components/BiometricOfferModal';
 
 interface Props {
   children: React.ReactNode;
@@ -54,6 +56,7 @@ const AppWrapper = ({ children }: Props) => {
   const { tenant } = useTenant();
   useTracking({ initialize: true });
   const versionReloadTriggeredRef = useRef(false);
+  const biometricOfferRef = useRef(false);
 
   const handleWebVersion = (newConfig: { versions: string[] }) => {
     const latestVersion = newConfig?.versions?.[0];
@@ -126,6 +129,21 @@ const AppWrapper = ({ children }: Props) => {
       logout();
     }
   };
+
+  useEffect(() => {
+    if (!user || biometricOfferRef.current || !Capacitor.isNativePlatform()) {
+      return;
+    }
+    let cancelled = false;
+    void offerBiometric().then((offer) => {
+      if (!offer || cancelled || biometricOfferRef.current) return;
+      biometricOfferRef.current = true;
+      dispatch(showModal(<BiometricOfferModal />, false));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, dispatch]);
 
   useEffect(() => {
     if (user && user.tenantId && tenant) {
@@ -211,7 +229,8 @@ const AppWrapper = ({ children }: Props) => {
       dispatch(order.clearOrder());
 
       if (Capacitor.isNativePlatform()) {
-        Preferences.clear();
+        void clearNativeAuth();
+        void Preferences.clear();
       }
 
       history.replace(INACTIVE_PATH);

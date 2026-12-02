@@ -1,9 +1,9 @@
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { Preferences } from '@capacitor/preferences';
 
 import { SignedDownloadUrlRes } from 'smartbox-types';
 import ApiService from 'src/services/api-service';
+import { nativeAccessToken } from 'src/services/biometric-session';
 
 export const isSignedStorageUrl = (url: string) =>
   url.includes('storage.googleapis.com') || url.includes('X-Goog-');
@@ -40,8 +40,8 @@ export const loadSignedDownloadUrl = async (
   };
 
   if (Capacitor.isNativePlatform()) {
-    const token = await Preferences.get({ key: 'smst_token' });
-    headers.Authorization = `Bearer ${token.value}`;
+    const token = await nativeAccessToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
   }
 
   const response = await fetch(

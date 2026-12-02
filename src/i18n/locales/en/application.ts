@@ -33,6 +33,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Sign up',
     login: 'Log in',
+    biometricLogin: 'Log in with biometrics',
     phone_help: 'Enter the phone number with the country code (e.g. +48)',
     mobile_app_heading: 'Download the mobile app',
     mobile_app_android: 'Google Play',
@@ -493,6 +494,13 @@ const application = {
     msgWasSentOnPhone:
       'The code was sent to the phone number provided during registration.',
     changPassword: 'Change password',
+    biometricEnable: 'Enable biometric login',
+    biometricDisable: 'Turn off biometric login',
+    biometricOfferTitle: 'Biometric login',
+    biometricOfferBody: 'Use biometrics the next time you open the app.',
+    biometricEnableAction: 'Enable',
+    biometricNotNow: 'Not now',
+    biometricReason: 'Confirm it’s you to open the app',
     deleteAccount: 'Delete account',
     deleteAccountInfo:
       'You will lose access to the system completely. This action cannot be undone.',

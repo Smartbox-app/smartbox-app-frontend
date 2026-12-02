@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
@@ -30,6 +31,10 @@ import {
   useLoginMutation,
 } from 'src/mutations/useLoginMutation';
 import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
+import {
+  canRetryBiometric,
+  retryUnlock,
+} from 'src/services/biometric-session';
 import { isSmsAccountConfirmation } from 'src/utils/account-confirmation';
 import { buildActivateAccountPath } from 'src/utils/activate-account-url';
 import { withAttributionSearch } from 'src/utils/attribution-params';
@@ -41,7 +46,9 @@ import { MobileAppLinks } from './components/MobileAppLinks';
 export const Login = () => {
   const dispatch = useDispatch();
   const { tenant } = useTenant();
+  const queryClient = useQueryClient();
   const [buttonsAvailable, setButtonsAvailable] = useState(false);
+  const [biometricLogin, setBiometricLogin] = useState(false);
 
   const { mutate: login, isPending } = useLoginMutation();
 
@@ -65,7 +72,13 @@ export const Login = () => {
 
   useEffect(() => {
     verifyThirdPartyLogInAvailability();
+    void canRetryBiometric().then(setBiometricLogin);
   }, []);
+
+  const onBiometric = async () => {
+    if (!(await retryUnlock())) return;
+    await queryClient.invalidateQueries({ queryKey: ['my-details'] });
+  };
 
   const {
     handleSubmit,
@@ -137,6 +150,15 @@ export const Login = () => {
             </Section>
 
             <Section variant="transparent" align="center">
+              {biometricLogin ? (
+                <Button
+                  text="auth.biometricLogin"
+                  size="large"
+                  type="button"
+                  variant="secondary"
+                  onClick={() => void onBiometric()}
+                />
+              ) : null}
               <Button
                 text="application.login"
                 size="large"

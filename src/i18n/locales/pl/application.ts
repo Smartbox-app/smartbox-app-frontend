@@ -27,6 +27,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Zarejestruj się',
     login: 'Zaloguj się',
+    biometricLogin: 'Zaloguj biometrią',
     phone_help: 'Podaj numer telefonu wraz z numerem kierunkowym (np. +48)',
     mobile_app_heading: 'Pobierz aplikację mobilną',
     mobile_app_android: 'Google Play',
@@ -489,6 +490,13 @@ const application = {
     msgWasSentOnPhone:
       'Kod został wysłany na numer telefonu podany przy rejestracji.',
     changPassword: 'Zmień hasło',
+    biometricEnable: 'Włącz logowanie biometrią',
+    biometricDisable: 'Wyłącz logowanie biometrią',
+    biometricOfferTitle: 'Logowanie biometrią',
+    biometricOfferBody: 'Przy następnym otwarciu aplikacji użyj biometrii.',
+    biometricEnableAction: 'Włącz',
+    biometricNotNow: 'Nie teraz',
+    biometricReason: 'Potwierdź, że to Ty, aby otworzyć aplikację',
     deleteAccount: 'Usuń konto',
     deleteAccountInfo:
       'Utracisz całkowicie dostęp do systemu, tej akcji nie da się odwrócić.',

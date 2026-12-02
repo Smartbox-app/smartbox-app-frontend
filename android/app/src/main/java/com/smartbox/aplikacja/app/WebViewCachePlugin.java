@@ -1,4 +1,4 @@
-package com.smartbox.pakstak.app;
+package com.smartbox.aplikacja.app;
 
 import android.webkit.WebView;
 import com.getcapacitor.Plugin;

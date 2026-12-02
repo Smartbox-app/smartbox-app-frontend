@@ -1,5 +1,4 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
-import { Preferences } from '@capacitor/preferences';
 
 import { ApiErrorCode, ApiResult } from 'smartbox-types';
 import * as notifications from 'src/actions/notifications';
@@ -7,6 +6,12 @@ import { getApiBaseUrl } from 'src/config/api-url';
 import { history } from 'src/history';
 import { currentAppLanguage } from 'src/i18n/app-language';
 import { getCachedTenant } from 'src/queries/useGetTenantQuery/tenant-query';
+import {
+  nativeAccessToken,
+  readRefreshToken,
+  storeRefreshedSession,
+  unlock,
+} from 'src/services/biometric-session';
 import { store } from 'src/store';
 import type { AppDispatch } from 'src/types/app-dispatch';
 
@@ -30,7 +35,6 @@ type StatusBody = { statusCode?: number };
 let webRefresh: Promise<boolean> | null = null;
 
 const refreshWebSession = (requestUrl: string): Promise<boolean> => {
-  if (Capacitor.isNativePlatform()) return Promise.resolve(false);
   const path = requestUrl.split('?')[0];
   if (
     path === 'auth/refresh' ||
@@ -40,11 +44,48 @@ const refreshWebSession = (requestUrl: string): Promise<boolean> => {
     return Promise.resolve(false);
   }
   if (!webRefresh) {
-    webRefresh = postWebRefresh().finally(() => {
+    const refresh = Capacitor.isNativePlatform()
+      ? refreshNativeSession()
+      : postWebRefresh();
+    webRefresh = refresh.finally(() => {
       webRefresh = null;
     });
   }
   return webRefresh;
+};
+
+const withNativeAuth = async (headers: { [key: string]: string }) => {
+  if (!Capacitor.isNativePlatform()) return;
+  const token = await nativeAccessToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+};
+
+const refreshNativeSession = async () => {
+  if (!(await unlock())) return false;
+  const refreshToken = await readRefreshToken();
+  if (!refreshToken) return false;
+  try {
+    if (!ApiService.url) await ApiService.setUrl();
+    const headers: { [key: string]: string } = {
+      'Content-Type': 'application/json',
+    };
+    ApiService.withLanguage(headers);
+    const response = await fetch(
+      ApiService.wrapUrlWithTenant(
+        `${ApiService.url}auth/refresh?source=mobile`,
+      ),
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ refreshToken }),
+      },
+    );
+    const data = await response.json();
+    if (data?.result !== ApiResult.ok) return false;
+    return storeRefreshedSession(data.payload);
+  } catch {
+    return false;
+  }
 };
 
 const postWebRefresh = async () => {
@@ -134,10 +175,7 @@ export default class ApiService {
             'Content-Type': 'application/json',
           };
 
-    if (Capacitor.isNativePlatform()) {
-      const token = await Preferences.get({ key: 'smst_token' });
-      headers.Authorization = `Bearer ${token.value}`;
-    }
+    await withNativeAuth(headers);
     ApiService.withLanguage(headers);
 
     const wrappedUrl = ApiService.wrapUrlWithTenant(url);
@@ -242,10 +280,7 @@ export default class ApiService {
         : {
             'Content-Type': 'application/json',
           };
-    if (Capacitor.isNativePlatform()) {
-      const token = await Preferences.get({ key: 'smst_token' });
-      headers.Authorization = `Bearer ${token.value}`;
-    }
+    await withNativeAuth(headers);
     ApiService.withLanguage(headers);
 
     const wrappedUrl = ApiService.wrapUrlWithTenant(url);
@@ -310,10 +345,7 @@ export default class ApiService {
       'Content-Type': 'application/json',
     };
 
-    if (Capacitor.isNativePlatform()) {
-      const token = await Preferences.get({ key: 'smst_token' });
-      headers.Authorization = `Bearer ${token.value}`;
-    }
+    await withNativeAuth(headers);
     ApiService.withLanguage(headers);
 
     const wrappedUrl = ApiService.wrapUrlWithTenant(url);
@@ -480,10 +512,7 @@ export default class ApiService {
       Accept: 'application/json, text/plain, */*',
     };
 
-    if (Capacitor.isNativePlatform()) {
-      const token = await Preferences.get({ key: 'smst_token' });
-      headers.Authorization = `Bearer ${token.value}`;
-    }
+    await withNativeAuth(headers);
     ApiService.withLanguage(headers);
 
     const capacitorMethod = data ? CapacitorHttp.post : CapacitorHttp.get;

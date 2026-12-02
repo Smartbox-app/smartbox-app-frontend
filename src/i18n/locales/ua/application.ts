@@ -33,6 +33,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Зареєструватися',
     login: 'Увійти',
+    biometricLogin: 'Увійти за біометрією',
     phone_help: 'Введіть номер телефону з кодом країни (напр. +48)',
     mobile_app_heading: 'Завантажте мобільний застосунок',
     mobile_app_android: 'Google Play',
@@ -494,6 +495,14 @@ const application = {
     msgWasSentOnPhone:
       'Код надіслано на номер телефону, указаний під час реєстрації.',
     changPassword: 'Змінити пароль',
+    biometricEnable: 'Увімкнути вхід за біометрією',
+    biometricDisable: 'Вимкнути вхід за біометрією',
+    biometricOfferTitle: 'Вхід за біометрією',
+    biometricOfferBody:
+      'Під час наступного відкриття застосунку використайте біометрію.',
+    biometricEnableAction: 'Увімкнути',
+    biometricNotNow: 'Не зараз',
+    biometricReason: 'Підтвердьте, що це ви, щоб відкрити застосунок',
     deleteAccount: 'Видалити обліковий запис',
     deleteAccountInfo:
       'Ви повністю втратите доступ до системи. Цю дію не можна скасувати.',
