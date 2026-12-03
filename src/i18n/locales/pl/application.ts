@@ -1195,6 +1195,7 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
     tenantSmtpSendTest: 'Wyślij wiadomość testową',
     tenantSmtpTestSent: 'Wysłano wiadomość testową',
     selectOrDragFile: 'Upuść plik tutaj lub kliknij aby wybrać.',
+    downloadFile: 'Pobierz plik',
     slides: 'Slajdy',
     addNextFile: 'Dodaj kolejny plik',
     addBox: 'Dodaj skrytkę',

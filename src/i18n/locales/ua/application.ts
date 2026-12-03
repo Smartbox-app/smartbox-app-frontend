@@ -1206,6 +1206,7 @@ Advanced Matching (окремо від параметрів нижче, елек
     tenantSmtpSendTest: 'Надіслати тестове повідомлення',
     tenantSmtpTestSent: 'Тестове повідомлення надіслано',
     selectOrDragFile: 'Перетягніть файл сюди або натисніть, щоб вибрати.',
+    downloadFile: 'Завантажити файл',
     slides: 'Слайди',
     addNextFile: 'Додати ще один файл',
     addBox: 'Додати комірку',
