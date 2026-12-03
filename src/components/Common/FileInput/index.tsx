@@ -1,3 +1,4 @@
+import FileSaver from 'file-saver';
 import { FieldAndEventFunction } from 'itf_formbuilder_react';
 import React, { MouseEvent } from 'react';
 
@@ -48,6 +49,37 @@ interface State {
 
 const errorClass = (error: boolean, touched: boolean) =>
   error && touched ? 'is-invalid' : '';
+
+const isHttpUrl = (value: unknown): value is string =>
+  typeof value === 'string' && /^https?:\/\//.test(value);
+
+const filenameFromResponse = (
+  response: Response,
+  fallbackName?: string,
+) => {
+  const exposedName = response.headers.get('Filename');
+  if (exposedName) return exposedName;
+
+  const header = response.headers.get('Content-Disposition') ?? '';
+  const match = /filename\*?=(?:UTF-8''|")?([^";]+)"?/i.exec(header);
+  if (match?.[1]) {
+    try {
+      return decodeURIComponent(match[1]);
+    } catch {
+      return match[1];
+    }
+  }
+
+  if (fallbackName && !isHttpUrl(fallbackName)) return fallbackName;
+
+  const type = response.headers.get('Content-Type') ?? '';
+  if (type.includes('pdf')) return 'download.pdf';
+  if (type.includes('wordprocessingml')) return 'download.docx';
+  if (type.includes('woff2')) return 'download.woff2';
+  if (type.includes('png')) return 'download.png';
+  if (type.includes('jpeg')) return 'download.jpg';
+  return 'download';
+};
 
 const adaptFileEventToValue =
   (delegate: FieldAndEventFunction) =>
@@ -105,15 +137,20 @@ class FileInput extends React.Component<Props, State> {
     if (this.props.hasImage) {
       const res = await ApiService.simpleFetch('GET', this.props.hasImage);
       const body = await res.blob();
-      const type = res.headers.get('Content-Type');
-      if (type === 'application/pdf') {
+      const type = res.headers.get('Content-Type') ?? '';
+      if (type.includes('pdf')) {
         this.setState({
           loadedType: 'pdf',
         });
-      } else {
+      } else if (type.startsWith('image/')) {
         this.setState({
           loadedType: 'image',
         });
+      } else {
+        this.setState({
+          loadedType: null,
+        });
+        return;
       }
 
       try {
@@ -226,6 +263,31 @@ class FileInput extends React.Component<Props, State> {
         }
         input.onChange?.(this.state.loadedFiles);
       },
+    );
+  };
+
+  private existingFileUrl = () => {
+    const { hasImage, input } = this.props;
+    if (hasImage) return hasImage;
+    if (isHttpUrl(input.value)) return input.value;
+    return null;
+  };
+
+  private downloadExistingFile = async (event: React.MouseEvent) => {
+    event.preventDefault();
+    const url = this.existingFileUrl();
+    if (!url) return;
+
+    const response = await ApiService.simpleFetch('GET', url);
+    if (!response.ok) return;
+
+    const fallback =
+      typeof this.props.input.value === 'string'
+        ? this.props.input.value
+        : undefined;
+    FileSaver.saveAs(
+      await response.blob(),
+      filenameFromResponse(response, fallback),
     );
   };
 
@@ -346,6 +408,13 @@ class FileInput extends React.Component<Props, State> {
         </label>
         {!multiple && loadedFiles.length === 0 && Boolean(input.value) ? (
           <ButtonsContainer>
+            {this.existingFileUrl() ? (
+              <Button
+                text="application.downloadFile"
+                type="button"
+                click={this.downloadExistingFile}
+              />
+            ) : null}
             <Button
               text="application.delete"
               danger
