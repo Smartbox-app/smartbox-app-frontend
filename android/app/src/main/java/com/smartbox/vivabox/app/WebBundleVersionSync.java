@@ -1,4 +1,4 @@
-package com.smartbox.pakstak.app;
+package com.smartbox.vivabox.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
