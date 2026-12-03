@@ -55,7 +55,8 @@ export const FbButton = () => {
       'osiedle',
       's3box',
       'test',
-      'pakstak'
+      'pakstak',
+      'vivabox'
     ].includes(tenant.identifier)
   )
     return null;
