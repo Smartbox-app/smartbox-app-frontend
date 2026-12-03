@@ -1173,6 +1173,7 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
     tenantSmtpSendTest: 'Send a test message',
     tenantSmtpTestSent: 'Test message sent',
     selectOrDragFile: 'Drop a file here or click to select one.',
+    downloadFile: 'Download file',
     slides: 'Slides',
     addNextFile: 'Add another file',
     addBox: 'Add locker',

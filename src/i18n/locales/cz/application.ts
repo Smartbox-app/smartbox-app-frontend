@@ -1178,6 +1178,7 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
     tenantSmtpSendTest: 'Odeslat testovací zprávu',
     tenantSmtpTestSent: 'Testovací zpráva odeslána',
     selectOrDragFile: 'Přetáhněte sem soubor nebo kliknutím vyberte.',
+    downloadFile: 'Stáhnout soubor',
     slides: 'Snímky',
     addNextFile: 'Přidat další soubor',
     addBox: 'Přidat úložnou schránku',

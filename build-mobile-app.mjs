@@ -45,7 +45,8 @@ const folderToAppName = {
   nidobox: 'NidoBox Self-Storage',
   krakbox: 'Krak-Box Self-Storage',
   moibox: 'Moibox - Self Storage',
-  pakstak: 'PakStak - magazyn Ursynów'
+  pakstak: 'PakStak - magazyn Ursynów',
+  vivabox: 'Vivabox',
 };
 
 const folderToAppIdentifier = {
@@ -60,6 +61,7 @@ const folderToAppIdentifier = {
     krakbox: 'com.smartbox.krakbox.app',
     moibox: 'com.smartbox.moibox.app',
     pakstak: 'com.smartbox.pakstak.app',
+    vivabox: 'com.smartbox.vivabox.app',
   },
   android: {
     testowa: 'com.smartbox.testowa.app',
@@ -71,7 +73,8 @@ const folderToAppIdentifier = {
     nidobox: 'com.smartbox.nidobox.app',
     krakbox: 'com.smartbox.krakbox.app',
     moibox: 'com.smartbox.moibox.app',
-    pakstak: 'com.smartbox.pakstak.app',
+    pakstak: 'com.smartbox.pakstak.app',  
+    vivabox: 'com.smartbox.vivabox.app',
   },
 };
 
@@ -87,6 +90,7 @@ const folderToHostName = {
     krakbox: 'krakbox',
     moibox: 'moibox',
     pakstak: 'pakstak',
+    vivabox: 'vivabox',
   },
   local: { aplikacja: 'test' },
 };
@@ -163,6 +167,13 @@ const authIds = {
           'com.googleusercontent.apps.315516464384-gp7k3f9u4s5t90su06qdfrk5acos2cce',
       },
     },
+    vivabox: {
+      google: {
+        id: '315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6.apps.googleusercontent.com',
+        reversed:
+          'com.googleusercontent.apps.315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6',
+      }
+    }
   },
 };
 

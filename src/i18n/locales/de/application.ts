@@ -1203,6 +1203,7 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
     tenantSmtpTestSent: 'Testnachricht gesendet',
     selectOrDragFile:
       'Legen Sie eine Datei hier ab oder klicken Sie, um eine auszuwählen.',
+    downloadFile: 'Datei herunterladen',
     slides: 'Folien',
     addNextFile: 'Weitere Datei hinzufügen',
     addBox: 'Schließfach hinzufügen',
