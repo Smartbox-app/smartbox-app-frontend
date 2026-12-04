@@ -497,7 +497,9 @@ const application = {
     biometricEnable: 'Enable biometric login',
     biometricDisable: 'Turn off biometric login',
     biometricOfferTitle: 'Biometric login',
-    biometricOfferBody: 'Use biometrics the next time you open the app.',
+    biometricOfferBody:
+      'Do you want to use biometrics the next time you open the app?',
+    biometricOfferAccount: 'You can change this later in your account.',
     biometricEnableAction: 'Enable',
     biometricNotNow: 'Not now',
     biometricReason: 'Confirm it’s you to open the app',
@@ -1996,6 +1998,9 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
     workerPositionChanged: 'Position changed',
     useEmailVerificationSuccess: 'Email address verified successfully',
     logInSuccess: 'Logged in successfully',
+    biometricEnabled: 'Biometric login is on',
+    biometricDisabled: 'Biometric login is off',
+    biometricNotNow: 'Biometric login stays off',
     appliedBetterDiscount:
       'A better promotion was applied. The code was not used. You can use it again.',
     paymentFinishedSuccess: 'Payment automatically completed successfully',

@@ -3,6 +3,9 @@ import { Preferences } from '@capacitor/preferences';
 import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 
 import { __ } from 'src/helpers/i18n';
+import { history } from 'src/history';
+import { queryClient } from 'src/query-client';
+import { withAttributionSearch } from 'src/utils/attribution-params';
 
 const SERVER = 'smartbox';
 const ENABLED = 'biometric';
@@ -75,6 +78,15 @@ export const clearNativeAuth = async () => {
   }
 };
 
+const lockAfterBiometricCancel = async () => {
+  gate = Promise.resolve(false);
+  await Preferences.remove({ key: ACCESS_TOKEN_KEY });
+  queryClient.setQueryData(['my-details'], null);
+  if (!history.location.pathname.startsWith('/login')) {
+    history.replace(withAttributionSearch('/login'));
+  }
+};
+
 const runUnlock = async () => {
   if (!Capacitor.isNativePlatform()) return true;
   if (!(await flag(ENABLED))) return true;
@@ -83,6 +95,7 @@ const runUnlock = async () => {
     await NativeBiometric.verifyIdentity(promptCopy());
     return true;
   } catch {
+    await lockAfterBiometricCancel();
     return false;
   }
 };
@@ -160,21 +173,38 @@ export const offerBiometric = async () => {
   });
 };
 
+const rememberBiometricChoice = () =>
+  Preferences.set({ key: DISMISSED, value: '1' });
+
 export const enableBiometric = async () => {
+  await rememberBiometricChoice();
   try {
     await NativeBiometric.verifyIdentity(promptCopy());
   } catch {
+    await lockAfterBiometricCancel();
     return false;
   }
   await Preferences.set({ key: ENABLED, value: '1' });
-  await Preferences.remove({ key: DISMISSED });
   return true;
 };
 
 export const disableBiometric = () => Preferences.remove({ key: ENABLED });
 
-export const dismissBiometricOffer = () =>
-  Preferences.set({ key: DISMISSED, value: '1' });
+export const dismissBiometricOffer = rememberBiometricChoice;
+
+export const clearStoredPreferences = async () => {
+  const [enabled, dismissed] = await Promise.all([
+    Preferences.get({ key: ENABLED }),
+    Preferences.get({ key: DISMISSED }),
+  ]);
+  await Preferences.clear();
+  if (enabled.value === '1') {
+    await Preferences.set({ key: ENABLED, value: '1' });
+  }
+  if (dismissed.value === '1') {
+    await Preferences.set({ key: DISMISSED, value: '1' });
+  }
+};
 
 export const biometricToggle = async (): Promise<'hidden' | 'on' | 'off'> => {
   if (!(await isBiometricAvailable())) return 'hidden';

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Vivabox</string>
+	<string>Smartbox Storage</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,11 +24,11 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.smartbox.vivabox.app</string>
+			<string>com.smartbox.aplikacja.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>smartbox-vivabox</string>
-				<string>com.googleusercontent.apps.315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6</string>
+				<string>smartbox-aplikacja</string>
+				<string>com.googleusercontent.apps.315516464384-g7cbrcua1bs804r0lgvhlgv94jqdfthu</string>
 				<string>fb476161735450594</string>
 			</array>
 		</dict>
@@ -40,9 +40,9 @@
 	<key>FacebookClientToken</key>
 	<string>40f2d97d76257f7bfc814e3c51725268</string>
 	<key>FacebookDisplayName</key>
-	<string>Vivabox</string>
+	<string>Smartbox Storage</string>
 	<key>GIDClientID</key>
-	<string>315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6.apps.googleusercontent.com</string>
+	<string>315516464384-g7cbrcua1bs804r0lgvhlgv94jqdfthu.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
@@ -72,6 +72,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Confirm it’s you to open the app.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Your app needs your location to your boxes and gates leading to them.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

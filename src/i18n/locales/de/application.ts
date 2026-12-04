@@ -505,7 +505,9 @@ const application = {
     biometricDisable: 'Biometrische Anmeldung deaktivieren',
     biometricOfferTitle: 'Biometrische Anmeldung',
     biometricOfferBody:
-      'Verwenden Sie beim nächsten Öffnen der App die Biometrie.',
+      'Möchten Sie beim nächsten Öffnen der App die Biometrie verwenden?',
+    biometricOfferAccount:
+      'Sie können dies später in Ihrem Konto ändern.',
     biometricEnableAction: 'Aktivieren',
     biometricNotNow: 'Nicht jetzt',
     biometricReason: 'Bestätigen Sie, dass Sie es sind, um die App zu öffnen',
@@ -2054,6 +2056,9 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
     workerPositionChanged: 'Position geändert',
     useEmailVerificationSuccess: 'E-Mail-Adresse erfolgreich bestätigt',
     logInSuccess: 'Erfolgreich angemeldet',
+    biometricEnabled: 'Biometrische Anmeldung ist aktiviert',
+    biometricDisabled: 'Biometrische Anmeldung ist deaktiviert',
+    biometricNotNow: 'Die biometrische Anmeldung bleibt deaktiviert',
     appliedBetterDiscount:
       'Es wurde eine günstigere Aktion angewendet. Der Code wurde nicht verwendet. Sie können ihn erneut verwenden.',
     paymentFinishedSuccess: 'Zahlung automatisch erfolgreich abgeschlossen',

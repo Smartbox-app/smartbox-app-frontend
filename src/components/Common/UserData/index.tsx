@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 
 import { UserRole } from 'smartbox-types';
 import { showModal } from 'src/actions/modal';
+import { successNotification } from 'src/actions/notifications';
 import { Button } from 'src/components/Branded';
 import { Row } from 'src/components/Common';
 import {
@@ -35,9 +36,13 @@ const UserData = () => {
     if (biometric === 'on') {
       await disableBiometric();
       setBiometric('off');
+      dispatch(successNotification('notification.biometricDisabled'));
       return;
     }
-    if (await enableBiometric()) setBiometric('on');
+    if (await enableBiometric()) {
+      setBiometric('on');
+      dispatch(successNotification('notification.biometricEnabled'));
+    }
   };
 
   if (!user) return null;

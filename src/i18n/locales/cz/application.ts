@@ -497,7 +497,10 @@ const application = {
     biometricEnable: 'Zapnout přihlášení biometrií',
     biometricDisable: 'Vypnout přihlášení biometrií',
     biometricOfferTitle: 'Přihlášení biometrií',
-    biometricOfferBody: 'Při příštím otevření aplikace použijte biometrii.',
+    biometricOfferBody:
+      'Chcete při příštím otevření aplikace použít biometrii?',
+    biometricOfferAccount:
+      'Toto nastavení můžete později změnit ve svém účtu.',
     biometricEnableAction: 'Zapnout',
     biometricNotNow: 'Teď ne',
     biometricReason: 'Potvrďte, že jste to vy, a otevřete aplikaci',
@@ -1998,6 +2001,9 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
     workerPositionChanged: 'Pozice změněna',
     useEmailVerificationSuccess: 'E-mailová adresa úspěšně ověřena',
     logInSuccess: 'Úspěšně přihlášeno',
+    biometricEnabled: 'Přihlášení biometrií je zapnuté',
+    biometricDisabled: 'Přihlášení biometrií je vypnuté',
+    biometricNotNow: 'Přihlášení biometrií zůstává vypnuté',
     appliedBetterDiscount:
       'Byla uplatněna výhodnější akce. Kód nebyl použit. Můžete jej použít znovu.',
     paymentFinishedSuccess: 'Platba automaticky úspěšně dokončena',

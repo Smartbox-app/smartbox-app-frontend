@@ -1,5 +1,4 @@
 import { Capacitor } from '@capacitor/core';
-import { Preferences } from '@capacitor/preferences';
 import {
   useMutation,
   useQueryClient,
@@ -11,7 +10,10 @@ import { useDispatch } from 'react-redux';
 import { notifications, order } from 'src/actions';
 import { detectBrowserLanguage } from 'src/i18n/app-language';
 import ApiService from 'src/services/api-service';
-import { clearNativeAuth } from 'src/services/biometric-session';
+import {
+  clearNativeAuth,
+  clearStoredPreferences,
+} from 'src/services/biometric-session';
 import SessionService from 'src/services/session-service';
 
 export const useLogoutMutation = () => {
@@ -40,7 +42,7 @@ export const useLogoutMutation = () => {
 
       if (Capacitor.isNativePlatform()) {
         await clearNativeAuth();
-        await Preferences.clear();
+        await clearStoredPreferences();
       }
 
       return response;

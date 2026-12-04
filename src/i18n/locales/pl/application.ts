@@ -493,7 +493,9 @@ const application = {
     biometricEnable: 'Włącz logowanie biometrią',
     biometricDisable: 'Wyłącz logowanie biometrią',
     biometricOfferTitle: 'Logowanie biometrią',
-    biometricOfferBody: 'Przy następnym otwarciu aplikacji użyj biometrii.',
+    biometricOfferBody:
+      'Czy chcesz używać biometrii przy następnym otwarciu aplikacji?',
+    biometricOfferAccount: 'Możesz to później zmienić w ustawieniach konta.',
     biometricEnableAction: 'Włącz',
     biometricNotNow: 'Nie teraz',
     biometricReason: 'Potwierdź, że to Ty, aby otworzyć aplikację',
@@ -2009,6 +2011,9 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
     workerPositionChanged: 'Zmieniono stanowisko',
     useEmailVerificationSuccess: 'Adres mail został zweryfikowny poprawnie',
     logInSuccess: 'Zalogowano poprawnie',
+    biometricEnabled: 'Włączono logowanie biometrią',
+    biometricDisabled: 'Wyłączono logowanie biometrią',
+    biometricNotNow: 'Logowanie biometrią pozostaje wyłączone',
     appliedBetterDiscount:
       'Zastosowano korzystniejszą promocje. Kod nie został użyty. Można go wykorzystać ponownie.',
     paymentFinishedSuccess: 'Płatność automatycznie zakończona powodzeniem',

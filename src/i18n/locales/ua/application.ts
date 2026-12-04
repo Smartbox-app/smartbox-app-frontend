@@ -499,7 +499,9 @@ const application = {
     biometricDisable: 'Вимкнути вхід за біометрією',
     biometricOfferTitle: 'Вхід за біометрією',
     biometricOfferBody:
-      'Під час наступного відкриття застосунку використайте біометрію.',
+      'Бажаєте використовувати біометрію під час наступного відкриття застосунку?',
+    biometricOfferAccount:
+      'Це можна пізніше змінити в обліковому записі.',
     biometricEnableAction: 'Увімкнути',
     biometricNotNow: 'Не зараз',
     biometricReason: 'Підтвердьте, що це ви, щоб відкрити застосунок',
@@ -2004,6 +2006,9 @@ Advanced Matching (окремо від параметрів нижче, елек
     workerPositionChanged: 'Посаду змінено',
     useEmailVerificationSuccess: 'Електронну адресу успішно підтверджено',
     logInSuccess: 'Успішно увійшли',
+    biometricEnabled: 'Вхід за біометрією увімкнено',
+    biometricDisabled: 'Вхід за біометрією вимкнено',
+    biometricNotNow: 'Вхід за біометрією залишається вимкненим',
     appliedBetterDiscount:
       'Застосовано вигіднішу акцію. Код не використано. Ви можете використати його знову.',
     paymentFinishedSuccess: 'Платіж автоматично успішно завершено',

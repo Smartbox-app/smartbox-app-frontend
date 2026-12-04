@@ -22,7 +22,11 @@ import { useLogoutMutation } from 'src/mutations/useLogoutMutation';
 import { useUpdateMyLangMutation } from 'src/mutations/useUpdateMyLangMutation';
 import { useGetVersionQuery, useGetMyDetailsQuery } from 'src/queries';
 import { queryClient } from 'src/query-client';
-import { clearNativeAuth, offerBiometric } from 'src/services/biometric-session';
+import {
+  clearNativeAuth,
+  clearStoredPreferences,
+  offerBiometric,
+} from 'src/services/biometric-session';
 import SessionService from 'src/services/session-service';
 import { withAttributionSearch } from 'src/utils/attribution-params';
 import { reloadForNewVersion } from 'src/utils/reload-without-service-worker';
@@ -230,7 +234,7 @@ const AppWrapper = ({ children }: Props) => {
 
       if (Capacitor.isNativePlatform()) {
         void clearNativeAuth();
-        void Preferences.clear();
+        void clearStoredPreferences();
       }
 
       history.replace(INACTIVE_PATH);

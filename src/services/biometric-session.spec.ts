@@ -3,6 +3,8 @@ import { Preferences } from '@capacitor/preferences';
 import { NativeBiometric } from '@capgo/capacitor-native-biometric';
 
 import {
+  clearStoredPreferences,
+  enableBiometric,
   markUnlocked,
   nativeAccessToken,
   resetBiometricGateForTests,
@@ -34,6 +36,7 @@ jest.mock('@capacitor/preferences', () => ({
     get: jest.fn(),
     set: jest.fn(),
     remove: jest.fn(),
+    clear: jest.fn(),
   },
 }));
 
@@ -43,6 +46,7 @@ const setCredentials = NativeBiometric.setCredentials as jest.Mock;
 const isNative = Capacitor.isNativePlatform as jest.Mock;
 const getPref = Preferences.get as jest.Mock;
 const setPref = Preferences.set as jest.Mock;
+const clearPref = Preferences.clear as jest.Mock;
 
 describe('biometric session gate', () => {
   beforeEach(() => {
@@ -92,6 +96,7 @@ describe('biometric session gate', () => {
     expect(await nativeAccessToken()).toBeNull();
     expect(await nativeAccessToken()).toBeNull();
     expect(verifyIdentity).toHaveBeenCalledTimes(1);
+    expect(Preferences.remove).toHaveBeenCalledWith({ key: 'smst_token' });
   });
 
   it('opens the gate after a password login', async () => {
@@ -109,6 +114,36 @@ describe('biometric session gate', () => {
 
     expect(await unlock()).toBe(true);
     expect(verifyIdentity).not.toHaveBeenCalled();
+  });
+
+  it('remembers either answer and keeps it when other preferences are cleared', async () => {
+    await enableBiometric();
+
+    expect(setPref).toHaveBeenCalledWith({
+      key: 'biometric_dismissed',
+      value: '1',
+    });
+    expect(setPref).toHaveBeenCalledWith({ key: 'biometric', value: '1' });
+    expect(Preferences.remove).not.toHaveBeenCalledWith({
+      key: 'biometric_dismissed',
+    });
+
+    getPref.mockImplementation(async ({ key }: { key: string }) => {
+      if (key === 'biometric' || key === 'biometric_dismissed') {
+        return { value: '1' };
+      }
+      return { value: 'other' };
+    });
+    setPref.mockClear();
+
+    await clearStoredPreferences();
+
+    expect(clearPref).toHaveBeenCalled();
+    expect(setPref).toHaveBeenCalledWith({ key: 'biometric', value: '1' });
+    expect(setPref).toHaveBeenCalledWith({
+      key: 'biometric_dismissed',
+      value: '1',
+    });
   });
 
   it('writes the rotated refresh token before the access token', async () => {
