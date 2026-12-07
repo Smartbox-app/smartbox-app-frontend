@@ -347,17 +347,8 @@ const StepAgreement = () => {
         tenantId={tenant.id}
         agreementFile={tenant.agreement}
         template={agreementTemplate}
-        rentId={pendingCheckout?.rentId}
       />
     );
-
-    if (isAgreementDocumentLoading || loading) {
-      return <Spinner overlay halfTransparent />;
-    }
-
-    if (!agreementDocument) {
-      return legacyPreview;
-    }
 
     if (pendingCheckout?.rentId && !rentId) {
       return (
@@ -370,13 +361,21 @@ const StepAgreement = () => {
       );
     }
 
-    return (
-      <AgreementPreview
-        source="template"
-        template={agreementTemplate}
-        stockId={stockId}
-      />
-    );
+    if (isAgreementDocumentLoading || loading) {
+      return <Spinner overlay halfTransparent />;
+    }
+
+    if (agreementDocument) {
+      return (
+        <AgreementPreview
+          source="template"
+          template={agreementTemplate}
+          stockId={stockId}
+        />
+      );
+    }
+
+    return legacyPreview;
   };
 
   return (
