@@ -1,8 +1,7 @@
 import { Capacitor } from '@capacitor/core';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
-import { Spinner } from 'src/components/Branded';
 import { Alert } from 'src/components/Common';
 import { ButtonsContainer } from 'src/components/Layout';
 import { Button } from 'src/components/ui';
@@ -20,26 +19,22 @@ const AgreementWrapper = styled.div`
   min-height: 50vh;
 `;
 
-const SpinnerWrapper = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-`;
-
 type Props = {
   tenantId: string;
   agreementFile?: string;
   template: AgreementTemplateInput;
+  rentId?: string;
+  periodIndex?: number;
 };
 
 export const LegacyAgreementPreview = ({
   tenantId,
   agreementFile,
   template,
+  rentId,
+  periodIndex = 0,
 }: Props) => {
-  const [agreementLoaded, setAgreementLoaded] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-  const frameRef = useRef<HTMLIFrameElement>(null);
 
   const agreementType = useMemo(() => {
     if (!agreementFile) return null;
@@ -47,17 +42,15 @@ export const LegacyAgreementPreview = ({
     return 'pdf';
   }, [agreementFile]);
 
-  const legacyAgreementPath = useMemo(
-    () => buildLegacyAgreementPath(tenantId, template),
-    [tenantId, template],
-  );
+  const legacyAgreementPath = useMemo(() => {
+    if (rentId) return `rent/agreement/${rentId}/${periodIndex}`;
+    return buildLegacyAgreementPath(tenantId, template);
+  }, [periodIndex, rentId, template, tenantId]);
 
-  const legacyAgreementUrl = useMemo(
-    () => buildLegacyAgreementUrl(tenantId, template, ApiService.url),
-    [tenantId, template],
-  );
-
-  const encodedLegacyUrl = encodeURIComponent(legacyAgreementUrl);
+  const legacyAgreementUrl = useMemo(() => {
+    if (rentId) return `${ApiService.url}${legacyAgreementPath}`;
+    return buildLegacyAgreementUrl(tenantId, template, ApiService.url);
+  }, [legacyAgreementPath, rentId, template, tenantId]);
 
   const openAgreement = async () => {
     if (Capacitor.isNativePlatform()) {
@@ -75,35 +68,6 @@ export const LegacyAgreementPreview = ({
     window.open(legacyAgreementUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const checkFrame = () => {
-    if (!frameRef.current) return false;
-
-    const iframeDoc =
-      frameRef.current.contentDocument ||
-      frameRef.current.contentWindow?.document;
-
-    if (!iframeDoc?.body.children.length) {
-      frameRef.current.src += '';
-      frameRef.current.contentWindow?.location.reload();
-
-      setTimeout(() => {
-        checkFrame();
-      }, 6000);
-      return false;
-    }
-
-    setAgreementLoaded(true);
-    return true;
-  };
-
-  useEffect(() => {
-    if (!frameRef.current || agreementType !== 'docx') return;
-
-    if (!frameRef.current.contentDocument?.body.children.length) {
-      checkFrame();
-    }
-  }, [agreementType]);
-
   if (!agreementFile) {
     return <Alert type="error" text="application.agreementPreviewError" />;
   }
@@ -111,19 +75,7 @@ export const LegacyAgreementPreview = ({
   return (
     <>
       <AgreementWrapper>
-        {!agreementLoaded && agreementType === 'docx' ? (
-          <SpinnerWrapper>
-            <Spinner overlay halfTransparent />
-          </SpinnerWrapper>
-        ) : null}
-        {agreementType === 'docx' ? (
-          <iframe
-            ref={frameRef}
-            src={`https://docs.google.com/gview?embedded=true&url=${encodedLegacyUrl}`}
-            style={{ height: '50vh', width: '100%', border: 0 }}
-            title="legacy-agreement-preview"
-          />
-        ) : null}
+        {/* ponytail: no gview — Google can't fetch auth URLs; caused "gview" downloads */}
         {!Capacitor.isNativePlatform() && agreementType === 'pdf' ? (
           <object
             className="rules-embed"
