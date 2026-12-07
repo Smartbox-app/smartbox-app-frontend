@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
 
+import { reportOpaqueError } from 'src/utils/report-opaque-error';
+
 import ApplicationError from '../../../views/ApplicationError';
 
 interface State {
@@ -19,8 +21,15 @@ class ErrorBoundary extends Component<Props, State> {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, _errorInfo: React.ErrorInfo) {
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('ERROR', error);
+    const frame = errorInfo.componentStack?.match(/\b(?:at|in) (\w+)/)?.[1];
+    reportOpaqueError({
+      reason: 'react-render',
+      error,
+      fingerprint: ['react-render', error.name, error.message, frame ?? ''],
+      extra: { componentStack: errorInfo.componentStack },
+    });
   }
 
   render() {

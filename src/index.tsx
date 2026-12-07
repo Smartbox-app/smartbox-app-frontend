@@ -34,6 +34,10 @@ const bootstrap = async () => {
   if (!isLocalEnvironment()) {
     Sentry.init({
       dsn: 'https://9093709c7c66b68dd936c1317550042f@o4511569107288064.ingest.de.sentry.io/4511569204609104',
+      ignoreErrors: [
+        // Brave iOS / wallet webviews assign window.ethereum.* before injecting the provider.
+        /window\.ethereum/,
+      ],
     });
   }
 
