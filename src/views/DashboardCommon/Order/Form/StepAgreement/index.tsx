@@ -350,6 +350,14 @@ const StepAgreement = () => {
       />
     );
 
+    if (isAgreementDocumentLoading || loading) {
+      return <Spinner overlay halfTransparent />;
+    }
+
+    if (!agreementDocument) {
+      return legacyPreview;
+    }
+
     if (pendingCheckout?.rentId && !rentId) {
       return (
         <AgreementPreview
@@ -361,21 +369,13 @@ const StepAgreement = () => {
       );
     }
 
-    if (isAgreementDocumentLoading || loading) {
-      return <Spinner overlay halfTransparent />;
-    }
-
-    if (agreementDocument) {
-      return (
-        <AgreementPreview
-          source="template"
-          template={agreementTemplate}
-          stockId={stockId}
-        />
-      );
-    }
-
-    return legacyPreview;
+    return (
+      <AgreementPreview
+        source="template"
+        template={agreementTemplate}
+        stockId={stockId}
+      />
+    );
   };
 
   return (

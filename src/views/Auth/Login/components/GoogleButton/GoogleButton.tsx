@@ -54,7 +54,8 @@ export const GoogleButton = () => {
       'osiedle',
       's3box',
       'test',
-      'pakstak'
+      'pakstak',
+      'vivabox'
     ].includes(tenant.identifier)
   )
     return null;
