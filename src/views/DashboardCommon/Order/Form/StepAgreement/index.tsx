@@ -347,6 +347,7 @@ const StepAgreement = () => {
         tenantId={tenant.id}
         agreementFile={tenant.agreement}
         template={agreementTemplate}
+        rentId={pendingCheckout?.rentId}
       />
     );
 
