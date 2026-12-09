@@ -1,24 +1,16 @@
 import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import {
-  AccountActivationTokenPayload,
-  ApiErrorCode,
-} from 'smartbox-types';
+import { AccountActivationTokenPayload, ApiErrorCode } from 'smartbox-types';
 import { notifications } from 'src/actions';
 import { AppVersion } from 'src/components/AppVersion';
 import { Logo, PageContent } from 'src/components/Branded';
-import {
-  Narrow,
-  Section,
-  Typography,
-  Button,
-  Form,
-} from 'src/components/ui';
+import { Narrow, Section, Typography, Button, Form } from 'src/components/ui';
 import { Input } from 'src/components/ui/Input';
 import { Stack } from 'src/components/ui/Stack';
 import { LoginDto } from 'src/dto/LoginDto';
@@ -30,10 +22,12 @@ import {
   useLoginMutation,
 } from 'src/mutations/useLoginMutation';
 import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
+import { canRetryBiometric, retryUnlock } from 'src/services/biometric-session';
 import { isSmsAccountConfirmation } from 'src/utils/account-confirmation';
 import { buildActivateAccountPath } from 'src/utils/activate-account-url';
 import { withAttributionSearch } from 'src/utils/attribution-params';
 
+import { BiometricLoginButton } from './components/BiometricLoginButton';
 import { FbButton } from './components/FbButton';
 import { GoogleButton } from './components/GoogleButton';
 import { MobileAppLinks } from './components/MobileAppLinks';
@@ -41,7 +35,9 @@ import { MobileAppLinks } from './components/MobileAppLinks';
 export const Login = () => {
   const dispatch = useDispatch();
   const { tenant } = useTenant();
+  const queryClient = useQueryClient();
   const [buttonsAvailable, setButtonsAvailable] = useState(false);
+  const [biometricLogin, setBiometricLogin] = useState(false);
 
   const { mutate: login, isPending } = useLoginMutation();
 
@@ -65,7 +61,13 @@ export const Login = () => {
 
   useEffect(() => {
     verifyThirdPartyLogInAvailability();
+    void canRetryBiometric().then(setBiometricLogin);
   }, []);
+
+  const onBiometric = async () => {
+    if (!(await retryUnlock())) return;
+    await queryClient.invalidateQueries({ queryKey: ['my-details'] });
+  };
 
   const {
     handleSubmit,
@@ -148,6 +150,9 @@ export const Login = () => {
                   <FbButton />
                   <GoogleButton />
                 </>
+              ) : null}
+              {biometricLogin ? (
+                <BiometricLoginButton onClick={() => void onBiometric()} />
               ) : null}
               {/* <GoogleButton /> */}
               {/* {tenant.rules && tenant.privacy && ( */}

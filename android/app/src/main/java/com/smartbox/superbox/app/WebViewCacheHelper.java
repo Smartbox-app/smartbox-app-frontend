@@ -1,4 +1,4 @@
-package com.smartbox.vivabox.app;
+package com.smartbox.superbox.app;
 
 import android.content.Context;
 import android.webkit.CookieManager;

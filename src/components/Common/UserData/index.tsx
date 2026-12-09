@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { UserRole } from 'smartbox-types';
 import { showModal } from 'src/actions/modal';
+import { successNotification } from 'src/actions/notifications';
 import { Button } from 'src/components/Branded';
 import { Row } from 'src/components/Common';
 import {
@@ -11,6 +13,11 @@ import {
 } from 'src/components/Layout';
 import { useLogoutMutation } from 'src/mutations';
 import { useGetMyDetailsQuery } from 'src/queries';
+import {
+  biometricToggle,
+  disableBiometric,
+  enableBiometric,
+} from 'src/services/biometric-session';
 
 import { DeleteAccountConfirmation } from '../../../views/DashboardCommon/Profile/Detail/DeleteAccountConfirmation/DeleteAccountConfirmation';
 import UpdatePass from '../../../views/DashboardCommon/Profile/Detail/UpdatePass';
@@ -19,6 +26,25 @@ const UserData = () => {
   const { data: user } = useGetMyDetailsQuery();
   const dispatch = useDispatch();
   const { mutate: logoutEverywhere } = useLogoutMutation();
+  const [biometric, setBiometric] = useState<'hidden' | 'on' | 'off'>('hidden');
+
+  useEffect(() => {
+    void biometricToggle().then(setBiometric);
+  }, []);
+
+  const onBiometric = async () => {
+    if (biometric === 'on') {
+      await disableBiometric();
+      setBiometric('off');
+      dispatch(successNotification('notification.biometricDisabled'));
+      return;
+    }
+    if (await enableBiometric()) {
+      setBiometric('on');
+      dispatch(successNotification('notification.biometricEnabled'));
+    }
+  };
+
   if (!user) return null;
   const { role } = user;
   return (
@@ -33,6 +59,16 @@ const UserData = () => {
             primary
             click={() => dispatch(showModal(<UpdatePass />))}
           />
+          {biometric !== 'hidden' ? (
+            <Button
+              text={
+                biometric === 'on'
+                  ? 'application.biometricDisable'
+                  : 'application.biometricEnable'
+              }
+              click={() => void onBiometric()}
+            />
+          ) : null}
           <Button
             text="application.logoutEverywhere"
             click={() => logoutEverywhere(true)}

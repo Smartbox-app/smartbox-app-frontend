@@ -97,6 +97,8 @@
 	<string>Your app needs your location to your boxes and gates leading to them.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Your app needs your location to your boxes and gates leading to them.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Confirm it’s you to open the app.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

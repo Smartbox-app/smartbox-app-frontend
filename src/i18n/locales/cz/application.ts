@@ -33,6 +33,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Zaregistrovat se',
     login: 'Přihlásit se',
+    biometricLogin: 'Přihlásit biometrií',
     phone_help: 'Zadejte telefonní číslo s předvolbou země (např. +48)',
     mobile_app_heading: 'Stáhněte si mobilní aplikaci',
     mobile_app_android: 'Google Play',
@@ -493,6 +494,16 @@ const application = {
     msgWasSentOnPhone:
       'Kód byl odeslán na telefonní číslo uvedené při registraci.',
     changPassword: 'Změnit heslo',
+    biometricEnable: 'Zapnout přihlášení biometrií',
+    biometricDisable: 'Vypnout přihlášení biometrií',
+    biometricOfferTitle: 'Přihlášení biometrií',
+    biometricOfferBody:
+      'Chcete při příštím otevření aplikace použít biometrii?',
+    biometricOfferAccount:
+      'Toto nastavení můžete později změnit ve svém účtu.',
+    biometricEnableAction: 'Zapnout',
+    biometricNotNow: 'Teď ne',
+    biometricReason: 'Potvrďte, že jste to vy, a otevřete aplikaci',
     deleteAccount: 'Smazat účet',
     deleteAccountInfo:
       'Zcela ztratíte přístup do systému. Tuto akci nelze vrátit zpět.',
@@ -1993,6 +2004,9 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
     workerPositionChanged: 'Pozice změněna',
     useEmailVerificationSuccess: 'E-mailová adresa úspěšně ověřena',
     logInSuccess: 'Úspěšně přihlášeno',
+    biometricEnabled: 'Přihlášení biometrií je zapnuté',
+    biometricDisabled: 'Přihlášení biometrií je vypnuté',
+    biometricNotNow: 'Přihlášení biometrií zůstává vypnuté',
     appliedBetterDiscount:
       'Byla uplatněna výhodnější akce. Kód nebyl použit. Můžete jej použít znovu.',
     paymentFinishedSuccess: 'Platba automaticky úspěšně dokončena',

@@ -27,6 +27,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Zarejestruj się',
     login: 'Zaloguj się',
+    biometricLogin: 'Zaloguj biometrią',
     phone_help: 'Podaj numer telefonu wraz z numerem kierunkowym (np. +48)',
     mobile_app_heading: 'Pobierz aplikację mobilną',
     mobile_app_android: 'Google Play',
@@ -489,6 +490,15 @@ const application = {
     msgWasSentOnPhone:
       'Kod został wysłany na numer telefonu podany przy rejestracji.',
     changPassword: 'Zmień hasło',
+    biometricEnable: 'Włącz logowanie biometrią',
+    biometricDisable: 'Wyłącz logowanie biometrią',
+    biometricOfferTitle: 'Logowanie biometrią',
+    biometricOfferBody:
+      'Czy chcesz używać biometrii przy następnym otwarciu aplikacji?',
+    biometricOfferAccount: 'Możesz to później zmienić w ustawieniach konta.',
+    biometricEnableAction: 'Włącz',
+    biometricNotNow: 'Nie teraz',
+    biometricReason: 'Potwierdź, że to Ty, aby otworzyć aplikację',
     deleteAccount: 'Usuń konto',
     deleteAccountInfo:
       'Utracisz całkowicie dostęp do systemu, tej akcji nie da się odwrócić.',
@@ -2004,6 +2014,9 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
     workerPositionChanged: 'Zmieniono stanowisko',
     useEmailVerificationSuccess: 'Adres mail został zweryfikowny poprawnie',
     logInSuccess: 'Zalogowano poprawnie',
+    biometricEnabled: 'Włączono logowanie biometrią',
+    biometricDisabled: 'Wyłączono logowanie biometrią',
+    biometricNotNow: 'Logowanie biometrią pozostaje wyłączone',
     appliedBetterDiscount:
       'Zastosowano korzystniejszą promocje. Kod nie został użyty. Można go wykorzystać ponownie.',
     paymentFinishedSuccess: 'Płatność automatycznie zakończona powodzeniem',

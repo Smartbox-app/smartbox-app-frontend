@@ -1,14 +1,15 @@
 import { Capacitor } from '@capacitor/core';
-import { Preferences } from '@capacitor/preferences';
 import * as Sentry from '@sentry/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { ApiErrorCode } from 'smartbox-types';
 import { LoginDto } from 'src/dto/LoginDto';
 import ApiService from 'src/services/api-service';
+import { storeNativeSession } from 'src/services/biometric-session';
 
 type LoginPayload = {
   accessToken?: string;
+  refreshToken?: string;
 };
 
 const reportLoginFailure = (email: string, reason: string) => {
@@ -38,10 +39,8 @@ export const useLoginMutation = () => {
   return useMutation({
     mutationKey: ['login'],
     mutationFn: async (dto: LoginDto) => {
-      // Native omits session=refresh until it can store the refresh token.
-      // Remove the flag once every supported app can refresh.
       const loginQuery = Capacitor.isNativePlatform()
-        ? 'source=mobile'
+        ? 'source=mobile&session=refresh'
         : 'session=refresh';
       try {
         const response = await new Promise<LoginPayload | undefined>(
@@ -79,11 +78,8 @@ export const useLoginMutation = () => {
           }
         }
 
-        if (response.accessToken && Capacitor.isNativePlatform()) {
-          await Preferences.set({
-            key: 'smst_token',
-            value: response.accessToken,
-          });
+        if (Capacitor.isNativePlatform()) {
+          await storeNativeSession(response);
         }
 
         return response;

@@ -25,6 +25,7 @@ export * from 'src/icons/Workers';
 export * from 'src/icons/Templates';
 export * from 'src/icons/Message';
 export * from 'src/icons/Phone';
+export * from 'src/icons/Fingerprint';
 export * from 'src/icons/Stocks2';
 
 export * from 'src/icons/Stop';

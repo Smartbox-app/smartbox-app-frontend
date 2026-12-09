@@ -33,6 +33,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Зареєструватися',
     login: 'Увійти',
+    biometricLogin: 'Увійти за біометрією',
     phone_help: 'Введіть номер телефону з кодом країни (напр. +48)',
     mobile_app_heading: 'Завантажте мобільний застосунок',
     mobile_app_android: 'Google Play',
@@ -494,6 +495,16 @@ const application = {
     msgWasSentOnPhone:
       'Код надіслано на номер телефону, указаний під час реєстрації.',
     changPassword: 'Змінити пароль',
+    biometricEnable: 'Увімкнути вхід за біометрією',
+    biometricDisable: 'Вимкнути вхід за біометрією',
+    biometricOfferTitle: 'Вхід за біометрією',
+    biometricOfferBody:
+      'Бажаєте використовувати біометрію під час наступного відкриття застосунку?',
+    biometricOfferAccount:
+      'Це можна пізніше змінити в обліковому записі.',
+    biometricEnableAction: 'Увімкнути',
+    biometricNotNow: 'Не зараз',
+    biometricReason: 'Підтвердьте, що це ви, щоб відкрити застосунок',
     deleteAccount: 'Видалити обліковий запис',
     deleteAccountInfo:
       'Ви повністю втратите доступ до системи. Цю дію не можна скасувати.',
@@ -1998,6 +2009,9 @@ Advanced Matching (окремо від параметрів нижче, елек
     workerPositionChanged: 'Посаду змінено',
     useEmailVerificationSuccess: 'Електронну адресу успішно підтверджено',
     logInSuccess: 'Успішно увійшли',
+    biometricEnabled: 'Вхід за біометрією увімкнено',
+    biometricDisabled: 'Вхід за біометрією вимкнено',
+    biometricNotNow: 'Вхід за біометрією залишається вимкненим',
     appliedBetterDiscount:
       'Застосовано вигіднішу акцію. Код не використано. Ви можете використати його знову.',
     paymentFinishedSuccess: 'Платіж автоматично успішно завершено',

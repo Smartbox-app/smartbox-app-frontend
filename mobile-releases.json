@@ -1,0 +1,45 @@
+{
+  "version": "1.2.1",
+  "apps": {
+    "aplikacja": {
+      "version": "1.2.1",
+      "iosBuild": 11,
+      "androidCode": 21
+    },
+    "wlasnybox": {
+      "version": "1.2.1",
+      "iosBuild": 14,
+      "androidCode": 21
+    },
+    "superbox": {
+      "iosBuild": 9,
+      "androidCode": 12,
+      "version": "1.2.1"
+    },
+    "hdbox": {
+      "iosBuild": 6,
+      "androidCode": 6
+    },
+    "nidobox": {
+      "iosBuild": 7,
+      "androidCode": 6
+    },
+    "krakbox": {
+      "iosBuild": 9,
+      "androidCode": 19,
+      "version": "1.2.1"
+    },
+    "moibox": {
+      "iosBuild": 8,
+      "androidCode": 9
+    },
+    "pakstak": {
+      "iosBuild": 5,
+      "androidCode": 3
+    },
+    "vivabox": {
+      "iosBuild": 1,
+      "androidCode": 1
+    }
+  }
+}

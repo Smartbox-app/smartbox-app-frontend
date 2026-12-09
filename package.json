@@ -17,6 +17,7 @@
     "@capacitor/ios": "^8.0.0",
     "@capacitor/preferences": "^8.0.0",
     "@capacitor/splash-screen": "^8.0.0",
+    "@capgo/capacitor-native-biometric": "^8",
     "@capgo/capacitor-social-login": "^8",
     "@sentry/react": "^10.57.0",
     "@tanstack/react-query": "^5.71.5",
@@ -83,6 +84,7 @@
     "i18n-iso-countries": "^7.14.0",
     "i18next": "^26.2.0",
     "inquirer": "^13.1.0",
+    "itf_formbuilder_react": "file:./packages/itf_formbuilder_react",
     "jsvat": "^2.5.4",
     "mapbox-gl": "^3.14.0",
     "minimist": "^1.2.8",
@@ -113,8 +115,7 @@
     "swiper": "5.4.5",
     "typescript": "~5.7.3",
     "vite": "^7.3.0",
-    "vite-tsconfig-paths": "^6.0.1",
-    "itf_formbuilder_react": "file:./packages/itf_formbuilder_react"
+    "vite-tsconfig-paths": "^6.0.1"
   },
   "scripts": {
     "start": "VITE_IS_LOCAL=true && vite",
@@ -132,6 +133,8 @@
     "build-mobile": "node ./build-mobile-app.mjs --mode=prod",
     "build-mobile-local": "node ./build-mobile-app.mjs --mode=local",
     "sync-mobile": "node ./scripts/sync-mobile.mjs",
+    "store-screenshots": "node ./scripts/store-screenshots.mjs",
+    "release-mobile": "node ./scripts/release-mobile.mjs",
     "android": "node ./scripts/sync-mobile.mjs && npx cap run android",
     "build-develop": "VITE_APP_URL=https://api.vps247-smartbox.netcloud24.com VITE_APP_API_URL=https://api.vps247-smartbox.netcloud24.com VITE_ROOT_DOMAIN=vps247-smartbox.netcloud24.com vite build",
     "build-new-prod": "VITE_APP_URL=https://smartbox-app.pl VITE_APP_API_URL=https://api.smartbox-app.pl VITE_ROOT_DOMAIN=smartbox-app.pl vite build",
@@ -178,13 +181,13 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^16.0.0",
     "husky": "^9.1.7",
+    "itf_formbuilder_translation_tool": "file:./packages/itf_formbuilder_translation_tool",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
     "lint-staged": "^15.5.0",
     "prettier": "^4.0.0-alpha.10",
     "rollup-plugin-visualizer": "^6.0.5",
-    "typescript-eslint": "^8.29.0",
-    "itf_formbuilder_translation_tool": "file:./packages/itf_formbuilder_translation_tool"
+    "typescript-eslint": "^8.29.0"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint -c eslint.config.mjs"

@@ -34,6 +34,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Registrieren',
     login: 'Anmelden',
+    biometricLogin: 'Mit Biometrie anmelden',
     phone_help: 'Geben Sie die Telefonnummer mit Ländervorwahl ein (z. B. +48)',
     mobile_app_heading: 'App herunterladen',
     mobile_app_android: 'Google Play',
@@ -500,6 +501,16 @@ const application = {
     msgWasSentOnPhone:
       'Der Code wurde an die bei der Registrierung angegebene Telefonnummer gesendet.',
     changPassword: 'Passwort ändern',
+    biometricEnable: 'Biometrische Anmeldung aktivieren',
+    biometricDisable: 'Biometrische Anmeldung deaktivieren',
+    biometricOfferTitle: 'Biometrische Anmeldung',
+    biometricOfferBody:
+      'Möchten Sie beim nächsten Öffnen der App die Biometrie verwenden?',
+    biometricOfferAccount:
+      'Sie können dies später in Ihrem Konto ändern.',
+    biometricEnableAction: 'Aktivieren',
+    biometricNotNow: 'Nicht jetzt',
+    biometricReason: 'Bestätigen Sie, dass Sie es sind, um die App zu öffnen',
     deleteAccount: 'Konto löschen',
     deleteAccountInfo:
       'Sie verlieren den Zugang zum System vollständig. Diese Aktion kann nicht rückgängig gemacht werden.',
@@ -2048,6 +2059,9 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
     workerPositionChanged: 'Position geändert',
     useEmailVerificationSuccess: 'E-Mail-Adresse erfolgreich bestätigt',
     logInSuccess: 'Erfolgreich angemeldet',
+    biometricEnabled: 'Biometrische Anmeldung ist aktiviert',
+    biometricDisabled: 'Biometrische Anmeldung ist deaktiviert',
+    biometricNotNow: 'Die biometrische Anmeldung bleibt deaktiviert',
     appliedBetterDiscount:
       'Es wurde eine günstigere Aktion angewendet. Der Code wurde nicht verwendet. Sie können ihn erneut verwenden.',
     paymentFinishedSuccess: 'Zahlung automatisch erfolgreich abgeschlossen',

@@ -33,6 +33,7 @@ const application = {
     phone_placeholder: '+48123456789',
     register: 'Sign up',
     login: 'Log in',
+    biometricLogin: 'Log in with biometrics',
     phone_help: 'Enter the phone number with the country code (e.g. +48)',
     mobile_app_heading: 'Download the mobile app',
     mobile_app_android: 'Google Play',
@@ -493,6 +494,15 @@ const application = {
     msgWasSentOnPhone:
       'The code was sent to the phone number provided during registration.',
     changPassword: 'Change password',
+    biometricEnable: 'Enable biometric login',
+    biometricDisable: 'Turn off biometric login',
+    biometricOfferTitle: 'Biometric login',
+    biometricOfferBody:
+      'Do you want to use biometrics the next time you open the app?',
+    biometricOfferAccount: 'You can change this later in your account.',
+    biometricEnableAction: 'Enable',
+    biometricNotNow: 'Not now',
+    biometricReason: 'Confirm it’s you to open the app',
     deleteAccount: 'Delete account',
     deleteAccountInfo:
       'You will lose access to the system completely. This action cannot be undone.',
@@ -1991,6 +2001,9 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
     workerPositionChanged: 'Position changed',
     useEmailVerificationSuccess: 'Email address verified successfully',
     logInSuccess: 'Logged in successfully',
+    biometricEnabled: 'Biometric login is on',
+    biometricDisabled: 'Biometric login is off',
+    biometricNotNow: 'Biometric login stays off',
     appliedBetterDiscount:
       'A better promotion was applied. The code was not used. You can use it again.',
     paymentFinishedSuccess: 'Payment automatically completed successfully',
