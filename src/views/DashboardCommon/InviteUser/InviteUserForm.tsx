@@ -20,6 +20,7 @@ import {
 } from 'src/queries';
 import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
 import UserService from 'src/services/user-service';
+import { formatUserRole } from 'src/utils/format-user-role';
 
 import { InviteEmailsField } from './InviteEmailsField';
 import { InviteUsersSuccessModal } from './InviteUsersSuccessModal';
@@ -55,7 +56,7 @@ export const InviteUserForm = () => {
       ? [UserRole.user, UserRole.worker, UserRole.client]
       : Object.values(UserRoleForTenant);
     return roles.map((role) => ({
-      label: role,
+      label: formatUserRole(role),
       value: role,
     }));
   }, [isAdmin]);

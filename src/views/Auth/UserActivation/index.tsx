@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
 import styled from 'styled-components';
@@ -19,8 +18,8 @@ import {
 import { RegisterDto } from 'src/dto/RegisterDto';
 import { __ } from 'src/helpers/i18n';
 import { useAcceptInviteMutation } from 'src/mutations';
+import { useJoinInvitationQuery } from 'src/queries';
 import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
-import ApiService from 'src/services/api-service';
 
 const RegisterForm = styled('div')(({ theme }) => ({
   width: '100%',
@@ -175,20 +174,10 @@ const UserActivation = () => {
     updateToken: string;
   }>();
 
-  const { data, isPending, isError } = useQuery({
-    queryKey: ['join-invitation', invitationId, updateToken],
-    enabled: !!invitationId && !!updateToken,
-    retry: false,
-    queryFn: () =>
-      ApiService.callFetch<{ email: string }>(
-        'GET',
-        `user/join-invitation/${invitationId}/${updateToken}`,
-        null,
-        null,
-        undefined,
-        true,
-      ),
-  });
+  const { data, isPending, isError } = useJoinInvitationQuery(
+    invitationId,
+    updateToken,
+  );
 
   if (!data?.email) {
     return (
