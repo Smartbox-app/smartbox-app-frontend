@@ -91,6 +91,8 @@ export const LegacyAgreementPreview = ({
             src={`https://docs.google.com/gview?embedded=true&url=${encodedLegacyUrl}`}
             style={{ height: '50vh', width: '100%', border: 0 }}
             title="legacy-agreement-preview"
+            // No allow-downloads: a gview attachment response must not be saved.
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
             onLoad={() => setAgreementLoaded(true)}
           />
         ) : null}
