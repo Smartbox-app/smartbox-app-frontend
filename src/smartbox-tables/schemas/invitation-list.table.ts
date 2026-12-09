@@ -4,6 +4,7 @@ const roleToText: {
   [key: string]: string;
 } = {
   Administrator: 'application.tables.roleAdministrator',
+  Klient: 'application.tables.roleAdministrator',
   Pracownik: 'application.tables.roleWorker',
   Użytkownik: 'application.tables.roleUser',
 };

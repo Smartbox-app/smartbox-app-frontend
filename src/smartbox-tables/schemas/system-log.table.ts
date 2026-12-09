@@ -41,6 +41,10 @@ export const systemLogTableSchema: TableSchema = {
       type: FieldType.Text,
       sortable: true,
       searchable: true,
+      customValue: (row: { userRole?: string | null }) =>
+        row.userRole === 'Klient'
+          ? 'application.tables.roleAdministrator'
+          : row.userRole,
       mobile: true,
     },
 

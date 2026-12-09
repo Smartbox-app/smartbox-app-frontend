@@ -28,7 +28,10 @@ const UserData = () => {
         <SectionHeader title="application.userData" />
         <Row label="application.firstName" content={user.firstName} />
         <Row label="application.lastName" content={user.lastName} />
-        <Row label="application.userRole" content={user.role} />
+        <Row
+          label="application.userRole"
+          content={role === UserRole.client ? UserRole.admin : role}
+        />
         <ButtonsContainer>
           <Button
             text="application.changPassword"

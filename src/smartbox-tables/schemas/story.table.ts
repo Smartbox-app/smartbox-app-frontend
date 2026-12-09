@@ -86,6 +86,10 @@ export const StockStatusTable: TableSchema = {
       sortable: false,
       defaultSort: false,
       type: FieldType.Text,
+      customValue: (row: { role?: string }) =>
+        row.role === 'Klient'
+          ? 'application.tables.roleAdministrator'
+          : row.role,
     },
     ...statusFields,
   ],

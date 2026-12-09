@@ -45,3 +45,4 @@ export * from 'src/queries/useLocationActivityQuery';
 export * from 'src/queries/useRentDetailsQuery';
 export * from 'src/queries/useTemplatesQuery';
 export * from 'src/queries/useTemplateListQuery';
+export * from 'src/queries/useJoinInvitationQuery';

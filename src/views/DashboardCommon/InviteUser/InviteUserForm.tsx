@@ -55,7 +55,7 @@ export const InviteUserForm = () => {
       ? [UserRole.user, UserRole.worker, UserRole.client]
       : Object.values(UserRoleForTenant);
     return roles.map((role) => ({
-      label: role,
+      label: role === UserRole.client ? UserRole.admin : role,
       value: role,
     }));
   }, [isAdmin]);
