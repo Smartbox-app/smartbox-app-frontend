@@ -16,7 +16,7 @@ import minimist from 'minimist';
 
 const args = minimist(process.argv.slice(2), {
   string: ['app', 'track'],
-  boolean: ['self-check', 'resume', 'promote'],
+  boolean: ['self-check', 'resume', 'promote', 'notes'],
 });
 
 const PLAY_LANG = { pl: 'pl-PL', en: 'en-US' };
@@ -30,24 +30,34 @@ function fail(message) {
 function parseChangelog(markdown) {
   const sections = markdown.split(/^## /m).slice(1);
   if (!sections.length) fail('CHANGELOG.md has no version section');
-  const [head, ...rest] = sections[0].split('\n');
-  const version = head.trim();
-  const body = rest.join('\n');
-  const block = (lang) => {
-    const match = body.match(new RegExp(`### ${lang}\\n([\\s\\S]*?)(?=\\n### |$)`));
-    return (match?.[1] || '').trim();
-  };
-  return { version, pl: block('pl'), en: block('en') };
+  return sections.map((section) => {
+    const [head, ...rest] = section.split('\n');
+    const body = rest.join('\n');
+    const block = (lang) => {
+      const match = body.match(new RegExp(`### ${lang}\\n([\\s\\S]*?)(?=\\n### |$)`));
+      return (match?.[1] || '').trim();
+    };
+    return { version: head.trim(), pl: block('pl'), en: block('en') };
+  });
 }
 
-function notesFor(app, parsed) {
+function notesFor(app, sections, releasedVersion) {
   // ponytail: pakstak is the only app with an English store listing
   const langs = app === 'pakstak' ? ['pl', 'en'] : ['pl'];
+  const newest = sections[0].version;
+  const pending = sections
+    .filter((section) => {
+      if (!releasedVersion) return true;
+      if (cmpVersion(section.version, releasedVersion) > 0) return true;
+      return newest === releasedVersion && section.version === newest;
+    })
+    .sort((a, b) => cmpVersion(a.version, b.version));
   const notes = {};
   for (const lang of langs) {
-    if (!parsed[lang]) fail(`${app} needs ${lang} notes under ## ${parsed.version}`);
-    if (parsed[lang].length > 500) fail(`${lang} notes are longer than Play's 500 characters`);
-    notes[lang] = parsed[lang];
+    const text = pending.map((section) => section[lang]).filter(Boolean).join('\n');
+    if (!text) fail(`${app} needs ${lang} notes under ## ${newest}`);
+    if (text.length > 500) fail(`${lang} notes are longer than Play's 500 characters`);
+    notes[lang] = text;
   }
   return notes;
 }
@@ -327,20 +337,42 @@ async function publishAppleNotes({ bundleId, version, notes, p8Path }) {
   const apps = await apple(p8Path, `/v1/apps?filter[bundleId]=${encodeURIComponent(bundleId)}&limit=1`);
   const appId = apps.data[0].id;
   const existing = await apple(p8Path, `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&limit=10`);
-  let versionId = existing.data.find((item) => item.attributes.versionString === version)?.id;
-  if (!versionId) {
-    const created = await apple(p8Path, '/v1/appStoreVersions', {
-      method: 'POST',
-      body: JSON.stringify({
-        data: {
-          type: 'appStoreVersions',
-          attributes: { platform: 'IOS', versionString: version },
-          relationships: { app: { data: { type: 'apps', id: appId } } },
-        },
-      }),
-    });
-    versionId = created.data.id;
+  const editable = new Set([
+    'PREPARE_FOR_SUBMISSION',
+    'DEVELOPER_REJECTED',
+    'REJECTED',
+    'METADATA_REJECTED',
+    'INVALID_BINARY',
+  ]);
+  let versionRecord = existing.data.find((item) => item.attributes.versionString === version);
+  if (!versionRecord) {
+    versionRecord = existing.data.find((item) => editable.has(item.attributes.appStoreState));
+    if (versionRecord) {
+      await apple(p8Path, `/v1/appStoreVersions/${versionRecord.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          data: {
+            type: 'appStoreVersions',
+            id: versionRecord.id,
+            attributes: { versionString: version },
+          },
+        }),
+      });
+    } else {
+      const created = await apple(p8Path, '/v1/appStoreVersions', {
+        method: 'POST',
+        body: JSON.stringify({
+          data: {
+            type: 'appStoreVersions',
+            attributes: { platform: 'IOS', versionString: version },
+            relationships: { app: { data: { type: 'apps', id: appId } } },
+          },
+        }),
+      });
+      versionRecord = created.data;
+    }
   }
+  const versionId = versionRecord.id;
 
   const localizations = await apple(
     p8Path,
@@ -398,14 +430,10 @@ function exportOptions(team) {
 }
 
 function selfCheck() {
-  const parsed = parseChangelog('## 1.2.0\n\n### pl\n- pl text\n\n### en\n- en text\n');
-  if (parsed.version !== '1.2.0' || parsed.pl !== '- pl text' || parsed.en !== '- en text') {
-    fail(`changelog parse failed: ${JSON.stringify(parsed)}`);
-  }
-  if (JSON.stringify(notesFor('aplikacja', parsed)) !== JSON.stringify({ pl: '- pl text' })) {
-    fail('aplikacja notes should be Polish only');
-  }
-  if (!notesFor('pakstak', parsed).en) fail('pakstak notes should include English');
+  const sections = parseChangelog('## 1.2.1\n\n### pl\n- new\n\n### en\n- new en\n\n## 1.2.0\n\n### pl\n- old\n\n### en\n- old en\n');
+  if (notesFor('aplikacja', sections, '1.2.0').pl !== '- new') fail('shipped app should get only the new notes');
+  if (notesFor('superbox', sections).pl !== '- old\n- new') fail('unshipped app should get both notes');
+  if (notesFor('pakstak', sections).en !== '- old en\n- new en') fail('pakstak notes should include English');
 
   const gradle = stampAndroid(
     'android {\n    defaultConfig {\n        versionCode 1\n        versionName "1.0"\n    }\n    buildTypes {\n        release {\n            minifyEnabled false\n        }\n    }\n}\n',
@@ -441,20 +469,26 @@ async function main() {
   const entry = releases.apps[app];
   if (!entry) fail(`${app} is not in ${RELEASES_PATH}`);
 
-  const parsed = parseChangelog(fs.readFileSync('CHANGELOG.md', 'utf8'));
-  if (cmpVersion(parsed.version, releases.version) < 0) {
-    fail(`Changelog ${parsed.version} is behind ${RELEASES_PATH} ${releases.version}`);
+  const sections = parseChangelog(fs.readFileSync('CHANGELOG.md', 'utf8'));
+  const version = sections[0].version;
+  if (cmpVersion(version, releases.version) < 0) {
+    fail(`Changelog ${version} is behind ${RELEASES_PATH} ${releases.version}`);
   }
-  const notes = notesFor(app, parsed);
+  const notes = notesFor(app, sections, entry.version);
   const bundleId = `com.smartbox.${app}.app`;
+
+  if (args.notes) {
+    await publishAppleNotes({ bundleId, version, notes, p8Path: existingFile('P8_PATH') });
+    return;
+  }
 
   if (args.promote) {
     const serviceAccount = JSON.parse(fs.readFileSync(existingFile('SERVICE_ACCOUNT'), 'utf8'));
     await promotePlay({
       bundleId,
-      version: releases.version,
+      version: entry.version || releases.version,
       versionCode: entry.androidCode,
-      notes,
+      notes: notesFor(app, sections.filter((section) => section.version === (entry.version || releases.version))),
       serviceAccount,
     });
     return;
@@ -482,21 +516,22 @@ async function main() {
   await assertStoreAccess({ bundleId, p8Path, serviceAccount });
 
   if (!args.resume) {
-    releases.version = parsed.version;
+    releases.version = version;
+    entry.version = version;
     entry.iosBuild += 1;
     entry.androidCode += 1;
     fs.writeFileSync(RELEASES_PATH, `${JSON.stringify(releases, null, 2)}\n`);
   }
-  console.log(`${app} ${parsed.version} iOS build ${entry.iosBuild}, Android code ${entry.androidCode}`);
+  console.log(`${app} ${version} iOS build ${entry.iosBuild}, Android code ${entry.androidCode}`);
 
   if (!args.resume) {
     run('node', ['./build-mobile-app.mjs', '--mode=prod', `--app=${app}`]);
 
     const gradlePath = 'android/app/build.gradle';
-    fs.writeFileSync(gradlePath, stampAndroid(fs.readFileSync(gradlePath, 'utf8'), parsed.version, entry.androidCode));
+    fs.writeFileSync(gradlePath, stampAndroid(fs.readFileSync(gradlePath, 'utf8'), version, entry.androidCode));
     const projectPath = 'ios/App/App.xcodeproj/project.pbxproj';
     fs.writeFileSync(projectPath, stampIos(fs.readFileSync(projectPath, 'utf8'), {
-      version: parsed.version,
+      version: version,
       build: entry.iosBuild,
       team,
     }));
@@ -537,7 +572,7 @@ async function main() {
       ...auth,
       `DEVELOPMENT_TEAM=${team}`,
       'CODE_SIGN_STYLE=Automatic',
-      `MARKETING_VERSION=${parsed.version}`,
+      `MARKETING_VERSION=${version}`,
       `CURRENT_PROJECT_VERSION=${entry.iosBuild}`,
     ]);
 
@@ -547,7 +582,7 @@ async function main() {
   }
   if (!fs.existsSync(ipa)) fail(`IPA missing at ${ipa}`);
 
-  await publishPlay({ bundleId, aab, version: parsed.version, notes, serviceAccount, track });
+  await publishPlay({ bundleId, aab, version: version, notes, serviceAccount, track });
 
   const keyDir = path.resolve('release/private_keys');
   fs.mkdirSync(keyDir, { recursive: true });
@@ -558,8 +593,8 @@ async function main() {
     '--apiIssuer', process.env.APPLE_API_ISSUER_ID,
   ], { cwd: path.resolve('release') });
 
-  await publishAppleNotes({ bundleId, version: parsed.version, notes, p8Path });
-  console.log(`\n${app} ${parsed.version} uploaded.`);
+  await publishAppleNotes({ bundleId, version: version, notes, p8Path });
+  console.log(`\n${app} ${version} uploaded.`);
 }
 
 main().catch((error) => {

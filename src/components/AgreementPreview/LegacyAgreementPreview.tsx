@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
 import { Spinner } from 'src/components/Branded';
@@ -39,7 +39,6 @@ export const LegacyAgreementPreview = ({
 }: Props) => {
   const [agreementLoaded, setAgreementLoaded] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-  const frameRef = useRef<HTMLIFrameElement>(null);
 
   const agreementType = useMemo(() => {
     if (!agreementFile) return null;
@@ -75,35 +74,6 @@ export const LegacyAgreementPreview = ({
     window.open(legacyAgreementUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const checkFrame = () => {
-    if (!frameRef.current) return false;
-
-    const iframeDoc =
-      frameRef.current.contentDocument ||
-      frameRef.current.contentWindow?.document;
-
-    if (!iframeDoc?.body.children.length) {
-      frameRef.current.src += '';
-      frameRef.current.contentWindow?.location.reload();
-
-      setTimeout(() => {
-        checkFrame();
-      }, 6000);
-      return false;
-    }
-
-    setAgreementLoaded(true);
-    return true;
-  };
-
-  useEffect(() => {
-    if (!frameRef.current || agreementType !== 'docx') return;
-
-    if (!frameRef.current.contentDocument?.body.children.length) {
-      checkFrame();
-    }
-  }, [agreementType]);
-
   if (!agreementFile) {
     return <Alert type="error" text="application.agreementPreviewError" />;
   }
@@ -118,10 +88,10 @@ export const LegacyAgreementPreview = ({
         ) : null}
         {agreementType === 'docx' ? (
           <iframe
-            ref={frameRef}
             src={`https://docs.google.com/gview?embedded=true&url=${encodedLegacyUrl}`}
             style={{ height: '50vh', width: '100%', border: 0 }}
             title="legacy-agreement-preview"
+            onLoad={() => setAgreementLoaded(true)}
           />
         ) : null}
         {!Capacitor.isNativePlatform() && agreementType === 'pdf' ? (

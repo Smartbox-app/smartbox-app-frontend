@@ -1,17 +1,20 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "apps": {
     "aplikacja": {
-      "iosBuild": 10,
-      "androidCode": 20
+      "version": "1.2.1",
+      "iosBuild": 11,
+      "androidCode": 21
     },
     "wlasnybox": {
-      "iosBuild": 13,
-      "androidCode": 20
+      "version": "1.2.1",
+      "iosBuild": 14,
+      "androidCode": 21
     },
     "superbox": {
-      "iosBuild": 8,
-      "androidCode": 11
+      "iosBuild": 9,
+      "androidCode": 12,
+      "version": "1.2.1"
     },
     "hdbox": {
       "iosBuild": 6,
@@ -22,8 +25,9 @@
       "androidCode": 6
     },
     "krakbox": {
-      "iosBuild": 8,
-      "androidCode": 18
+      "iosBuild": 9,
+      "androidCode": 19,
+      "version": "1.2.1"
     },
     "moibox": {
       "iosBuild": 8,

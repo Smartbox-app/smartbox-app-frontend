@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:android/app/src/main/java/com/smartbox/aplikacja/app/MainActivity.java
-package com.smartbox.aplikacja.app;
-========
-package com.smartbox.wlasnybox.app;
->>>>>>>> develop:android/app/src/main/java/com/smartbox/wlasnybox/app/MainActivity.java
+package com.smartbox.superbox.app;
 import android.os.Bundle;
 import ee.forgr.capacitor.social.login.GoogleProvider;
 import ee.forgr.capacitor.social.login.SocialLoginPlugin;

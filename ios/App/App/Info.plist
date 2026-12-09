@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Własny Box Self Storage</string>
+	<string>Superbox Self Storage</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,11 +24,11 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.smartbox.wlasnybox.app</string>
+			<string>com.smartbox.superbox.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>smartbox-wlasnybox</string>
-				<string>com.googleusercontent.apps.315516464384-qvitlfcuoe9emkcgk90cd18su6klov9b</string>
+				<string>smartbox-superbox</string>
+				<string>com.googleusercontent.apps.315516464384-2580vbf7dluev1vuri2hgfkh8oe86r47</string>
 				<string>fb476161735450594</string>
 			</array>
 		</dict>
@@ -38,9 +38,9 @@
 	<key>FacebookClientToken</key>
 	<string>40f2d97d76257f7bfc814e3c51725268</string>
 	<key>FacebookDisplayName</key>
-	<string>Własny Box Self Storage</string>
+	<string>Superbox Self Storage</string>
 	<key>GIDClientID</key>
-	<string>315516464384-qvitlfcuoe9emkcgk90cd18su6klov9b.apps.googleusercontent.com</string>
+	<string>315516464384-2580vbf7dluev1vuri2hgfkh8oe86r47.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
@@ -97,6 +97,8 @@
 	<string>Your app needs your location to your boxes and gates leading to them.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Your app needs your location to your boxes and gates leading to them.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Confirm it’s you to open the app.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

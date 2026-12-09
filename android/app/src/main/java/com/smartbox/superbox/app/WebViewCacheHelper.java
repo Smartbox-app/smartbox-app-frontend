@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:android/app/src/main/java/com/smartbox/aplikacja/app/WebViewCacheHelper.java
-package com.smartbox.aplikacja.app;
-========
-package com.smartbox.wlasnybox.app;
->>>>>>>> develop:android/app/src/main/java/com/smartbox/wlasnybox/app/WebViewCacheHelper.java
+package com.smartbox.superbox.app;
 
 import android.content.Context;
 import android.webkit.CookieManager;
