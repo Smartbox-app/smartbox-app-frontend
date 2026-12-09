@@ -51,8 +51,10 @@ export const InviteUserForm = () => {
   const showRoleField = !isWorker;
 
   const roleOptions = useMemo(() => {
-    const roles = isAdmin ? UserRole : UserRoleForTenant;
-    return Object.values(roles).map((role) => ({
+    const roles = isAdmin
+      ? [UserRole.user, UserRole.worker, UserRole.client]
+      : Object.values(UserRoleForTenant);
+    return roles.map((role) => ({
       label: role,
       value: role,
     }));
