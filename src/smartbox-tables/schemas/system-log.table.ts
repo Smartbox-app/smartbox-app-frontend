@@ -2,6 +2,7 @@ import { ApiErrorCode } from 'smartbox-types';
 import { currentAppLanguage } from 'src/i18n/app-language';
 import { translateSystemLogAction } from 'src/smartbox-tables/schemas/system-log-actions';
 import { FieldType, TableSchema } from 'src/smartbox-tables/typings';
+import { formatUserRole } from 'src/utils/format-user-role';
 import { translateApiErrorCode } from 'src/utils/trans-form';
 
 export const systemLogTableSchema: TableSchema = {
@@ -42,9 +43,7 @@ export const systemLogTableSchema: TableSchema = {
       sortable: true,
       searchable: true,
       customValue: (row: { userRole?: string | null }) =>
-        row.userRole === 'Klient'
-          ? 'application.tables.roleAdministrator'
-          : row.userRole,
+        formatUserRole(row.userRole),
       mobile: true,
     },
 

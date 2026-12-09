@@ -6,6 +6,7 @@ import { Row } from 'src/components/Common';
 import { Modal } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { useUserDetailsQuery, useUserNoteQuery } from 'src/queries';
+import { formatUserRole } from 'src/utils/format-user-role';
 
 import UserRentList from '../../../UserRentList';
 
@@ -33,11 +34,7 @@ const UserDetail = ({ userId, userData }: Props) => {
         <Row label="application.lastName" content={userDetails.lastName} />
         <Row
           label="application.userRole"
-          content={
-            userDetails.role === UserRole.client
-              ? UserRole.admin
-              : userDetails.role
-          }
+          content={formatUserRole(userDetails.role)}
         />
 
         <Row label="application.mail" content={userDetails.email} />

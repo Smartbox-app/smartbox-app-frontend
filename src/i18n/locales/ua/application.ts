@@ -1796,9 +1796,6 @@ Advanced Matching (окремо від параметрів нижче, елек
       rentStart: 'Початок оренди',
       rentFinish: 'Кінець оренди',
       details: 'Деталі',
-      roleAdministrator: 'Адміністратор',
-      roleWorker: 'Працівник',
-      roleUser: 'Користувач',
       statusActive: 'Активний',
       statusBlocked: 'Заблокований',
       inside: 'Всередині',
@@ -1811,6 +1808,12 @@ Advanced Matching (окремо від параметрів нижче, елек
       versionAndroidReview: 'Версія Android на перевірці',
       maintenanceIos: 'Режим обслуговування iOS',
       maintenanceAndroid: 'Режим обслуговування Android',
+    },
+    role: {
+      admin: 'Суперадміністратор',
+      client: 'Адміністратор',
+      worker: 'Працівник',
+      user: 'Користувач',
     },
     phrases: {
       unpaidPeriods: 'Неоплачені періоди',

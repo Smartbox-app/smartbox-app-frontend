@@ -1,4 +1,5 @@
 import { FieldType, TableSchema } from 'src/smartbox-tables/typings';
+import { formatUserRole } from 'src/utils/format-user-role';
 
 const statusFields = [
   {
@@ -86,10 +87,7 @@ export const StockStatusTable: TableSchema = {
       sortable: false,
       defaultSort: false,
       type: FieldType.Text,
-      customValue: (row: { role?: string }) =>
-        row.role === 'Klient'
-          ? 'application.tables.roleAdministrator'
-          : row.role,
+      customValue: (row: { role?: string }) => formatUserRole(row.role),
     },
     ...statusFields,
   ],

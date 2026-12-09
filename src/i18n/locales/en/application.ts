@@ -1789,9 +1789,6 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
       rentStart: 'Rental start',
       rentFinish: 'Rental end',
       details: 'Details',
-      roleAdministrator: 'Administrator',
-      roleWorker: 'Employee',
-      roleUser: 'User',
       statusActive: 'Active',
       statusBlocked: 'Blocked',
       inside: 'Inside',
@@ -1804,6 +1801,12 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
       versionAndroidReview: 'Android version under review',
       maintenanceIos: 'iOS maintenance mode',
       maintenanceAndroid: 'Android maintenance mode',
+    },
+    role: {
+      admin: 'Superadministrator',
+      client: 'Administrator',
+      worker: 'Employee',
+      user: 'User',
     },
     phrases: {
       unpaidPeriods: 'Unpaid periods',
