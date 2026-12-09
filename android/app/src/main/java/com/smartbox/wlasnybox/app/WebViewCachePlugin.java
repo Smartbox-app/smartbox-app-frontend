@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:android/app/src/main/java/com/smartbox/aplikacja/app/WebViewCachePlugin.java
 package com.smartbox.aplikacja.app;
+========
+package com.smartbox.wlasnybox.app;
+>>>>>>>> develop:android/app/src/main/java/com/smartbox/wlasnybox/app/WebViewCachePlugin.java
 
 import android.webkit.WebView;
 import com.getcapacitor.Plugin;

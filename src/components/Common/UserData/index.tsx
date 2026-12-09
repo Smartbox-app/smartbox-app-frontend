@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { UserRole } from 'smartbox-types';
@@ -53,7 +53,6 @@ const UserData = () => {
         <SectionHeader title="application.userData" />
         <Row label="application.firstName" content={user.firstName} />
         <Row label="application.lastName" content={user.lastName} />
-        <Row label="application.userRole" content={user.role} />
         <ButtonsContainer>
           <Button
             text="application.changPassword"

@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { UserListRes, UserRes, UserRole } from 'smartbox-types';
 import { Spinner } from 'src/components/Branded';
 import { Row } from 'src/components/Common';
@@ -31,7 +29,6 @@ const UserDetail = ({ userId, userData }: Props) => {
       <Modal.Content>
         <Row label="application.firstName" content={userDetails.firstName} />
         <Row label="application.lastName" content={userDetails.lastName} />
-        <Row label="application.userRole" content={userDetails.role} />
 
         <Row label="application.mail" content={userDetails.email} />
         <Row label="application.phone" content={userDetails.phone} />

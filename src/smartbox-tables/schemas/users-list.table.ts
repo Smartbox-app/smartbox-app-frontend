@@ -1,11 +1,5 @@
 import { FieldType, TableSchema } from 'src/smartbox-tables/typings';
-
-const roleToText: {
-  [key: string]: string;
-} = {
-  Administrator: 'application.tables.roleAdministrator',
-  Pracownik: 'application.tables.roleWorker',
-};
+import { formatUserRole, userRoleSearchLabels } from 'src/utils/format-user-role';
 
 const statusToText: {
   [key: string]: string;
@@ -70,7 +64,8 @@ export const usersList: TableSchema = {
       sortable: true,
       defaultSort: false,
       type: FieldType.Text,
-      searchableValues: roleToText,
+      searchableValues: userRoleSearchLabels,
+      customValue: (row: { role?: string }) => formatUserRole(row.role),
     },
     {
       name: 'application.tables.passwordSet',

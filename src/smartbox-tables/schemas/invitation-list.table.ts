@@ -1,12 +1,5 @@
 import { FieldType, TableSchema } from 'src/smartbox-tables/typings';
-
-const roleToText: {
-  [key: string]: string;
-} = {
-  Administrator: 'application.tables.roleAdministrator',
-  Pracownik: 'application.tables.roleWorker',
-  Użytkownik: 'application.tables.roleUser',
-};
+import { formatUserRole, userRoleSearchLabels } from 'src/utils/format-user-role';
 
 export const invitationList: TableSchema = {
   countPerPage: 20,
@@ -28,7 +21,8 @@ export const invitationList: TableSchema = {
       sortable: true,
       defaultSort: false,
       type: FieldType.Text,
-      searchableValues: roleToText,
+      searchableValues: userRoleSearchLabels,
+      customValue: (row: { role?: string }) => formatUserRole(row.role),
     },
   ],
 };

@@ -20,6 +20,7 @@ import {
 } from 'src/queries';
 import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
 import UserService from 'src/services/user-service';
+import { formatUserRole } from 'src/utils/format-user-role';
 
 import { InviteEmailsField } from './InviteEmailsField';
 import { InviteUsersSuccessModal } from './InviteUsersSuccessModal';
@@ -51,9 +52,11 @@ export const InviteUserForm = () => {
   const showRoleField = !isWorker;
 
   const roleOptions = useMemo(() => {
-    const roles = isAdmin ? UserRole : UserRoleForTenant;
-    return Object.values(roles).map((role) => ({
-      label: role,
+    const roles = isAdmin
+      ? [UserRole.user, UserRole.worker, UserRole.client]
+      : Object.values(UserRoleForTenant);
+    return roles.map((role) => ({
+      label: formatUserRole(role),
       value: role,
     }));
   }, [isAdmin]);

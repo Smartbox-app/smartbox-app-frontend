@@ -1855,9 +1855,6 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
       rentStart: 'Mietbeginn',
       rentFinish: 'Mietende',
       details: 'Details',
-      roleAdministrator: 'Administrator',
-      roleWorker: 'Mitarbeiter',
-      roleUser: 'Benutzer',
       statusActive: 'Aktiv',
       statusBlocked: 'Gesperrt',
       inside: 'Innen',
@@ -1870,6 +1867,12 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
       versionAndroidReview: 'Android-Version in Prüfung',
       maintenanceIos: 'iOS-Wartungsmodus',
       maintenanceAndroid: 'Android-Wartungsmodus',
+    },
+    role: {
+      admin: 'Superadministrator',
+      client: 'Administrator',
+      worker: 'Mitarbeiter',
+      user: 'Benutzer',
     },
     phrases: {
       unpaidPeriods: 'Unbezahlte Zeiträume',

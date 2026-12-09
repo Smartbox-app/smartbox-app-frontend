@@ -1803,9 +1803,6 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
       rentStart: 'Začátek pronájmu',
       rentFinish: 'Konec pronájmu',
       details: 'Podrobnosti',
-      roleAdministrator: 'Administrátor',
-      roleWorker: 'Zaměstnanec',
-      roleUser: 'Uživatel',
       statusActive: 'Aktivní',
       statusBlocked: 'Zablokovaný',
       inside: 'Uvnitř',
@@ -1818,6 +1815,12 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
       versionAndroidReview: 'Verze Android v procesu ověření',
       maintenanceIos: 'Režim údržby iOS',
       maintenanceAndroid: 'Režim údržby Android',
+    },
+    role: {
+      admin: 'Superadministrátor',
+      client: 'Administrátor',
+      worker: 'Zaměstnanec',
+      user: 'Uživatel',
     },
     phrases: {
       unpaidPeriods: 'Nezaplacená období',

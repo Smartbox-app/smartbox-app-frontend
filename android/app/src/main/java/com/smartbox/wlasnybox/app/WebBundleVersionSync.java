@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:android/app/src/main/java/com/smartbox/aplikacja/app/WebBundleVersionSync.java
 package com.smartbox.aplikacja.app;
+========
+package com.smartbox.wlasnybox.app;
+>>>>>>>> develop:android/app/src/main/java/com/smartbox/wlasnybox/app/WebBundleVersionSync.java
 
 import android.content.Context;
 import android.content.SharedPreferences;

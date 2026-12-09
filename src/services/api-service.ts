@@ -14,6 +14,11 @@ import {
 } from 'src/services/biometric-session';
 import { store } from 'src/store';
 import type { AppDispatch } from 'src/types/app-dispatch';
+import {
+  isOpaqueApiErrorCode,
+  opaqueRequestKey,
+  reportOpaqueError,
+} from 'src/utils/report-opaque-error';
 
 const getUrl = async () => getApiBaseUrl();
 
@@ -111,6 +116,39 @@ const postWebRefresh = async () => {
   }
 };
 
+const reportGenericApiFailure = (
+  reason: string,
+  method: string,
+  url: string,
+  details: {
+    status?: number;
+    contentType?: string | null;
+    body?: unknown;
+    error?: unknown;
+    action?: string;
+  },
+) => {
+  reportOpaqueError({
+    reason,
+    error: details.error,
+    fingerprint: [reason, method.toUpperCase(), opaqueRequestKey(url)],
+    extra: {
+      method,
+      url,
+      status: details.status,
+      contentType: details.contentType,
+      body: details.body,
+      action: details.action,
+      platform: Capacitor.getPlatform(),
+      native: Capacitor.isNativePlatform(),
+      errorCode:
+        details.body && typeof details.body === 'object'
+          ? (details.body as { error_code?: unknown }).error_code
+          : undefined,
+    },
+  });
+};
+
 const handleUnauthorized = async () => {
   // queryClient.setQueryData(['my-details'], null);
   // queryClient.invalidateQueries({ queryKey: ['tenant'] });
@@ -179,9 +217,12 @@ export default class ApiService {
     ApiService.withLanguage(headers);
 
     const wrappedUrl = ApiService.wrapUrlWithTenant(url);
+    const requestUrl = `${ApiService.url}${wrappedUrl}`;
 
+    let response: Response | undefined;
+    let raw = '';
     try {
-      const response = await fetch(`${ApiService.url}${wrappedUrl}`, {
+      response = await fetch(requestUrl, {
         method,
         headers,
         credentials: !Capacitor.isNativePlatform() ? 'include' : undefined,
@@ -191,7 +232,8 @@ export default class ApiService {
             : JSON.stringify(requestData),
       });
 
-      const data = await response.json();
+      raw = await response.text();
+      const data = JSON.parse(raw);
 
       switch (data.result) {
         case ApiResult.ok:
@@ -207,6 +249,14 @@ export default class ApiService {
           if (data.error_code === ApiErrorCode.NoSuchObjectWithThisId) {
             history.push('/');
           } else {
+            if (isOpaqueApiErrorCode(data.error_code)) {
+              reportGenericApiFailure('api-other-error', method, requestUrl, {
+                status: response.status,
+                contentType: response.headers.get('content-type'),
+                body: data,
+                action: failedAction,
+              });
+            }
             dispatch({ type: failedAction, payload: data.result });
             const errorHandled = failedCb ? failedCb(data) === true : false;
             if (!errorHandled) {
@@ -244,6 +294,17 @@ export default class ApiService {
           } else if (ApiService.is502(data)) {
             history.push('/');
           } else {
+            reportGenericApiFailure(
+              'api-unexpected-response',
+              method,
+              requestUrl,
+              {
+                status: response.status,
+                contentType: response.headers.get('content-type'),
+                body: data,
+                action: failedAction,
+              },
+            );
             dispatch({ type: failedAction, payload: ApiErrorCode.OtherError });
             dispatch(notifications.errorNotification(ApiErrorCode.OtherError));
             setTimeout(
@@ -252,7 +313,14 @@ export default class ApiService {
             );
           }
       }
-    } catch {
+    } catch (error) {
+      reportGenericApiFailure('api-exception', method, requestUrl, {
+        status: response?.status,
+        contentType: response?.headers.get('content-type'),
+        body: raw,
+        error,
+        action: failedAction,
+      });
       dispatch(notifications.errorNotification(ApiErrorCode.OtherError));
       dispatch({ type: failedAction, payload: ApiErrorCode.OtherError });
       // if (SessionService.isUserSet()) dispatch(auth.clearUserSession());
@@ -284,8 +352,12 @@ export default class ApiService {
     ApiService.withLanguage(headers);
 
     const wrappedUrl = ApiService.wrapUrlWithTenant(url);
+    const requestUrl = `${ApiService.url}${wrappedUrl}`;
+    let response: Response | undefined;
+    let raw = '';
+    let passthrough = false;
     try {
-      const response = await fetch(`${ApiService.url}${wrappedUrl}`, {
+      response = await fetch(requestUrl, {
         method,
         headers,
         credentials: !Capacitor.isNativePlatform() ? 'include' : undefined,
@@ -295,17 +367,28 @@ export default class ApiService {
             : JSON.stringify(requestData),
       });
 
-      const data = await response.json();
+      raw = await response.text();
+      const data = JSON.parse(raw);
 
       switch (data.result) {
         case ApiResult.ok:
           if (successCb) successCb(data.payload);
           return data.payload as R;
         case ApiResult.error:
+          if (isOpaqueApiErrorCode(data.error_code)) {
+            reportGenericApiFailure('api-other-error', method, requestUrl, {
+              status: response.status,
+              contentType: response.headers.get('content-type'),
+              body: data,
+            });
+          }
           if (failedCb) failedCb(data);
           if (!muteNotification)
             store.dispatch(notifications.errorNotification(data.error_code));
-          if (throwError) throw new Error(data.error_code);
+          if (throwError) {
+            passthrough = true;
+            throw new Error(String(data.error_code));
+          }
           break;
         default:
           if (ApiService.is401(data)) {
@@ -322,14 +405,36 @@ export default class ApiService {
               );
             }
             await handleUnauthorized();
-          } else if (!muteNotification)
+          } else {
+            if (isOpaqueApiErrorCode(data.error_code)) {
+              reportGenericApiFailure(
+                'api-unexpected-response',
+                method,
+                requestUrl,
+                {
+                  status: response.status,
+                  contentType: response.headers.get('content-type'),
+                  body: data,
+                },
+              );
+            }
+            if (!muteNotification)
               store.dispatch(notifications.errorNotification(data.error_code));
+          }
       }
     } catch (error) {
-      if (!muteNotification && !throwError)
-        store.dispatch(
-          notifications.errorNotification(ApiErrorCode.OtherError),
-        );
+      if (!passthrough) {
+        reportGenericApiFailure('api-exception', method, requestUrl, {
+          status: response?.status,
+          contentType: response?.headers.get('content-type'),
+          body: raw,
+          error,
+        });
+        if (!muteNotification && !throwError)
+          store.dispatch(
+            notifications.errorNotification(ApiErrorCode.OtherError),
+          );
+      }
       if (throwError) throw error;
     }
   };

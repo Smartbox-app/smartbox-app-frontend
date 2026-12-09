@@ -1810,9 +1810,6 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
       rentStart: 'Początek wynajmu',
       rentFinish: 'Koniec wynajmu',
       details: 'Szczegóły',
-      roleAdministrator: 'Administrator',
-      roleWorker: 'Pracownik',
-      roleUser: 'Użytkownik',
       statusActive: 'Aktywny',
       statusBlocked: 'Zablokowany',
       inside: 'Wewnątrz',
@@ -1825,6 +1822,12 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
       versionAndroidReview: 'Wersja Android w procesie weryfikacji',
       maintenanceIos: 'Tryb maintenance iOS',
       maintenanceAndroid: 'Tryb maintenance Android',
+    },
+    role: {
+      admin: 'Superadministrator',
+      client: 'Administrator',
+      worker: 'Pracownik',
+      user: 'Użytkownik',
     },
     phrases: {
       unpaidPeriods: 'Nieopłacone okresy',
