@@ -1,12 +1,9 @@
-import React from 'react';
-
 import { UserListRes, UserRes, UserRole } from 'smartbox-types';
 import { Spinner } from 'src/components/Branded';
 import { Row } from 'src/components/Common';
 import { Modal } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { useUserDetailsQuery, useUserNoteQuery } from 'src/queries';
-import { formatUserRole } from 'src/utils/format-user-role';
 
 import UserRentList from '../../../UserRentList';
 
@@ -32,10 +29,6 @@ const UserDetail = ({ userId, userData }: Props) => {
       <Modal.Content>
         <Row label="application.firstName" content={userDetails.firstName} />
         <Row label="application.lastName" content={userDetails.lastName} />
-        <Row
-          label="application.userRole"
-          content={formatUserRole(userDetails.role)}
-        />
 
         <Row label="application.mail" content={userDetails.email} />
         <Row label="application.phone" content={userDetails.phone} />

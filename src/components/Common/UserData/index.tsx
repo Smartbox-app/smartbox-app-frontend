@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDispatch } from 'react-redux';
 
 import { UserRole } from 'smartbox-types';
@@ -12,7 +11,6 @@ import {
 } from 'src/components/Layout';
 import { useLogoutMutation } from 'src/mutations';
 import { useGetMyDetailsQuery } from 'src/queries';
-import { formatUserRole } from 'src/utils/format-user-role';
 
 import { DeleteAccountConfirmation } from '../../../views/DashboardCommon/Profile/Detail/DeleteAccountConfirmation/DeleteAccountConfirmation';
 import UpdatePass from '../../../views/DashboardCommon/Profile/Detail/UpdatePass';
@@ -29,7 +27,6 @@ const UserData = () => {
         <SectionHeader title="application.userData" />
         <Row label="application.firstName" content={user.firstName} />
         <Row label="application.lastName" content={user.lastName} />
-        <Row label="application.userRole" content={formatUserRole(role)} />
         <ButtonsContainer>
           <Button
             text="application.changPassword"
