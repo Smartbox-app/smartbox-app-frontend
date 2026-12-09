@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDispatch } from 'react-redux';
 
 import { UserRole } from 'smartbox-types';
@@ -12,7 +11,6 @@ import {
 } from 'src/components/Layout';
 import { useLogoutMutation } from 'src/mutations';
 import { useGetMyDetailsQuery } from 'src/queries';
-import { formatUserRole } from 'src/utils/format-user-role';
 
 import { DeleteAccountConfirmation } from '../../../views/DashboardCommon/Profile/Detail/DeleteAccountConfirmation/DeleteAccountConfirmation';
 import UpdatePass from '../../../views/DashboardCommon/Profile/Detail/UpdatePass';
