@@ -32,10 +32,6 @@ const UserDetail = ({ userId, userData }: Props) => {
       <Modal.Content>
         <Row label="application.firstName" content={userDetails.firstName} />
         <Row label="application.lastName" content={userDetails.lastName} />
-        <Row
-          label="application.userRole"
-          content={formatUserRole(userDetails.role)}
-        />
 
         <Row label="application.mail" content={userDetails.email} />
         <Row label="application.phone" content={userDetails.phone} />

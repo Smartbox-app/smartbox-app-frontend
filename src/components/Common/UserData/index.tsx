@@ -29,7 +29,6 @@ const UserData = () => {
         <SectionHeader title="application.userData" />
         <Row label="application.firstName" content={user.firstName} />
         <Row label="application.lastName" content={user.lastName} />
-        <Row label="application.userRole" content={formatUserRole(role)} />
         <ButtonsContainer>
           <Button
             text="application.changPassword"
