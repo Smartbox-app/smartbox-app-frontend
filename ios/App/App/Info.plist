@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Vivabox</string>
+	<string>Własny Box Self Storage</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,25 +24,23 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.smartbox.vivabox.app</string>
+			<string>com.smartbox.wlasnybox.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>smartbox-vivabox</string>
-				<string>com.googleusercontent.apps.315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6</string>
+				<string>smartbox-wlasnybox</string>
+				<string>com.googleusercontent.apps.315516464384-qvitlfcuoe9emkcgk90cd18su6klov9b</string>
 				<string>fb476161735450594</string>
 			</array>
 		</dict>
 	</array>
-	<key>CFBundleVersion</key>
-	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
 	<string>476161735450594</string>
 	<key>FacebookClientToken</key>
 	<string>40f2d97d76257f7bfc814e3c51725268</string>
 	<key>FacebookDisplayName</key>
-	<string>Vivabox</string>
+	<string>Własny Box Self Storage</string>
 	<key>GIDClientID</key>
-	<string>315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6.apps.googleusercontent.com</string>
+	<string>315516464384-qvitlfcuoe9emkcgk90cd18su6klov9b.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
@@ -51,6 +49,8 @@
 		<string>fbauth2</string>
 		<string>fbshareextension</string>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -61,40 +61,13 @@
 		<dict>
 			<key>api.smartbox-app.pl</key>
 			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
 				<key>NSExceptionRequiresForwardSecrecy</key>
 				<false/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
 			</dict>
-		</dict>
-	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Your app needs your location to your boxes and gates leading to them.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Your app needs your location to your boxes and gates leading to them.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
-		<key>UISceneConfigurations</key>
-		<dict>
-			<key>UIWindowSceneSessionRoleApplication</key>
-			<array>
-				<dict>
-					<key>UISceneConfigurationName</key>
-					<string>Default Configuration</string>
-					<key>UISceneDelegateClassName</key>
-					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-					<key>UISceneStoryboardFile</key>
-					<string>Main</string>
-				</dict>
-			</array>
 		</dict>
 	</dict>
 	<key>UILaunchStoryboardName</key>
@@ -120,5 +93,32 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your app needs your location to your boxes and gates leading to them.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your app needs your location to your boxes and gates leading to them.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Aparat jest potrzebny do zrobienia zdjęcia schowka przy zakończeniu wynajmu.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 </dict>
 </plist>

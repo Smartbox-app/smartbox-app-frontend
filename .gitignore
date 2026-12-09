@@ -10,3 +10,6 @@ ssr/dist
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+/store-screenshots/
+/scripts/store-screenshots.accounts.json
+/release/

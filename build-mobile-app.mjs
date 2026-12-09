@@ -321,6 +321,35 @@ async function copyEntitlements(folderName) {
   await writeFile('./ios/App/App/App.entitlements', content);
 }
 
+function linkIosEntitlements(projectSource) {
+  return projectSource.replace(
+    /buildSettings = \{([\s\S]*?)\n\t\t\t\};/g,
+    (block, body) => {
+      if (!body.includes('PRODUCT_BUNDLE_IDENTIFIER')) return block;
+      if (body.includes('CODE_SIGN_ENTITLEMENTS')) return block;
+      const linked = body.replace(
+        /^([ \t]*)CODE_SIGN_STYLE = Automatic;$/m,
+        '$1CODE_SIGN_STYLE = Automatic;\n$1CODE_SIGN_ENTITLEMENTS = App/App.entitlements;',
+      );
+      if (linked === body) {
+        throw new Error('Could not attach App.entitlements to the iOS target');
+      }
+      return `buildSettings = {${linked}\n\t\t\t};`;
+    },
+  );
+}
+
+function enableIosAssociatedDomains() {
+  const projectPath = './ios/App/App.xcodeproj/project.pbxproj';
+  const source = fs.readFileSync(projectPath, 'utf8');
+  const updated = linkIosEntitlements(source);
+  if (!updated.includes('CODE_SIGN_ENTITLEMENTS = App/App.entitlements;')) {
+    throw new Error(`No iOS app target found in ${projectPath}`);
+  }
+  fs.writeFileSync(projectPath, updated);
+  console.log('Linked App/App.entitlements on the iOS app target');
+}
+
 async function copyAndroidManifest(folderName) {
   const appId = folderToAppIdentifier.android[folderName] || folderName;
   const hostName = folderToHostName[mode]?.[folderName] || folderName;
@@ -363,7 +392,6 @@ async function copyAndroidMainActivity(folderName) {
 async function copyAndroidStrings(folderName) {
   const appId = folderToAppIdentifier.android[folderName] || folderName;
   const appName = folderToAppName[folderName] || folderName;
-  console.log('PROCESS', process.env);
   const template = await readFile('./app-config/android/strings.xml', 'utf8');
   const content = template
     .replace('{ANDROID_APP_ID}', appId)
@@ -509,10 +537,12 @@ async function main() {
 
   syncCapacitorProjects(app);
   await cleanAndroidGradleBuild();
+  enableIosAssociatedDomains();
 
-  console.log('\nIMPORTANT:');
-  console.log('- Add app capabilities in Xcode');
-  console.log('- Associated domain: applinks:{hostname}.smartbox-app.pl');
+  console.log('\nAssociated Domains is linked from App/App.entitlements.');
+  console.log(
+    'Enable it once per App ID in the Apple Developer portal. Signing reuses it after that.',
+  );
 }
 
 // -----------------------------------------------------------------------------
