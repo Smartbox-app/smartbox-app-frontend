@@ -5,6 +5,7 @@ export * from 'src/mutations/useDiscountCodeMutation';
 export * from 'src/mutations/useRegisterMutation';
 export * from 'src/mutations/useActivateUserByCodeMutation';
 export * from 'src/mutations/useAcceptInviteMutation';
+export * from 'src/mutations/useAddInvitedTenantMutation';
 export * from 'src/mutations/useResendActivationMutation';
 export * from 'src/mutations/useSocialLoginMutation';
 export * from 'src/mutations/useDeleteAccountMutation';

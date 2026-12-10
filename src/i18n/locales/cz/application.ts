@@ -18,6 +18,8 @@ const application = {
     incorrect_country: 'Neplatný kód země',
     incorrect_characters:
       'Nepovolený znak. Povoleny jsou polské znaky, číslice a speciální znaky.',
+    incorrect_identifier:
+      'Neplatný identifikátor. Povolena jsou malá písmena, číslice a -.',
   },
   auth: {
     email: 'E-mail',
@@ -38,6 +40,12 @@ const application = {
     mobile_app_heading: 'Stáhněte si mobilní aplikaci',
     mobile_app_android: 'Google Play',
     mobile_app_ios: 'App Store',
+    name: 'Název',
+    name_placeholder: 'Název franšízanta',
+    identifier: 'Identifikátor',
+    identifier_placeholder: 'franchise',
+    identifier_help:
+      'Pozor! Identifikátor slouží k rozpoznání daného franšízanta, jeho změnou se změní adresa/odkaz na platformu. Povoleny jsou pouze číslice a malá písmena, speciální znaky nejsou povoleny.',
   },
   rent: {
     rentier_data: 'Údaje nájemce',

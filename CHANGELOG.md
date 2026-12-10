@@ -1,3 +1,10 @@
+## 1.2.2
+
+### pl
+- poprawki w wyświetlaniu umowy
+### en
+- agreement display fixes
+
 ## 1.2.1
 
 ### pl

@@ -19,6 +19,8 @@ const application = {
     incorrect_country: 'Ungültiger Ländercode',
     incorrect_characters:
       'Unzulässiges Zeichen. Polnische Buchstaben, Ziffern und Sonderzeichen sind erlaubt.',
+    incorrect_identifier:
+      'Ungültiger Identifikator. Kleinbuchstaben, Ziffern und - sind zulässig.',
   },
   auth: {
     email: 'E-Mail',
@@ -39,6 +41,12 @@ const application = {
     mobile_app_heading: 'App herunterladen',
     mobile_app_android: 'Google Play',
     mobile_app_ios: 'App Store',
+    name: 'Name',
+    name_placeholder: 'Name des Franchisenehmers',
+    identifier: 'Kennung',
+    identifier_placeholder: 'franchise',
+    identifier_help:
+      'Achtung! Die Kennung dient zur Identifizierung des jeweiligen Franchisenehmers; bei einer Änderung ändert sich die Adresse/der Link zur Plattform. Erlaubt sind nur Ziffern und Kleinbuchstaben, Sonderzeichen sind nicht zulässig.',
   },
   rent: {
     rentier_data: 'Mieterdaten',

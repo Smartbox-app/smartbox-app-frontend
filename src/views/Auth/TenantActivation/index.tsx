@@ -1,72 +1,126 @@
-import { ItfApiForm } from 'itf_formbuilder_react';
-import React from 'react';
-import { useDispatch } from 'react-redux';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router';
+import styled from 'styled-components';
 
-import { AddInvitedTenantReq } from 'smartbox-types';
-import { successNotification } from 'src/actions/notifications';
-import { Spinner, Button, PageContent , Logo } from 'src/components/Branded';
-import { FormContainer, ButtonsContainer } from 'src/components/Layout';
-import { PageHeader } from 'src/components/ui';
+import { PageContent, Logo } from 'src/components/Branded';
+import { ButtonsContainer } from 'src/components/Layout';
+import {
+  Button,
+  Form,
+  Input,
+  PageHeader,
+  Section,
+  Stack,
+  Typography,
+} from 'src/components/ui';
+import { AddInvitedTenantDto } from 'src/dto/AddInvitedTenantDto';
 import { __ } from 'src/helpers/i18n';
-import { history } from 'src/history';
-import ApiService from 'src/services/api-service';
-import { mapFieldsBig } from 'src/utils/fields-mapper';
-import { formOnTranslateString } from 'src/utils/trans-form';
+import { useAddInvitedTenantMutation } from 'src/mutations';
+import { ClassValidatorResolver } from 'src/resolvers/ClassValidatorResolver';
+
+const RegisterForm = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'flex',
+  gap: theme.spacing * 4,
+  flexWrap: 'wrap',
+
+  '@media(min-width: 768px)': {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+  },
+}));
+
+const LogoContainer = styled('div')({
+  display: 'flex',
+  justifyContent: 'center',
+});
 
 const TenantActivation = () => {
-  const loadUrl = 'user/form/add-invited-tenant';
-  const sendUrl = 'user/add-invited-tenant';
-
-  const dispatch = useDispatch();
   const { userId, updateToken } = useParams<{
     userId: string;
     updateToken: string;
   }>();
 
-  const customSendFetcher = (formId: string, values: AddInvitedTenantReq) =>
-    ApiService.sendForm(
-      sendUrl,
-      {
-        ...values,
-        userId,
-        token: updateToken,
-      },
-      'POST',
-    );
+  const { mutate: activateTenant, isPending } = useAddInvitedTenantMutation({
+    userId,
+    token: updateToken,
+  });
 
-  const success = () => {
-    dispatch(successNotification('notification.accountHasBeenActivated'));
-    history.push('/');
-  };
-
-  const subButton = (
-    <ButtonsContainer max>
-      <Button text="application.send" type="submit" big primary rounded />
-    </ButtonsContainer>
-  );
+  const {
+    handleSubmit,
+    register,
+    formState: { errors },
+  } = useForm<AddInvitedTenantDto>({
+    mode: 'onSubmit',
+    resolver: ClassValidatorResolver(new AddInvitedTenantDto()),
+  });
 
   return (
     <PageContent>
-      <div className="login-logo-wrapper">
+      <LogoContainer>
         <Logo />
-      </div>
-      <FormContainer className="login-form">
+      </LogoContainer>
+      <Stack>
         <PageHeader>{__('application.welcomeOnPlatform')}</PageHeader>
-        <p>{__('application.setPasswordToActivateAccount')}</p>
-        <ItfApiForm
-          formId="UserActivationForm"
-          schemaMayBeDynamic={false}
-          schemaCacheEnabled={false}
-          loadingInfo={<Spinner transparent />}
-          schemaFetcher={() => ApiService.loadForm(loadUrl)}
-          sendFetcher={customSendFetcher}
-          submitButton={subButton}
-          onSavedSuccessfully={success}
-          onRenderFullField={mapFieldsBig}
-          onTranslateString={formOnTranslateString}
-        />
-      </FormContainer>
+        <Typography>
+          {__('application.setPasswordToActivateAccount')}
+        </Typography>
+
+        <Form onSubmit={handleSubmit((data) => activateTenant(data))}>
+          <Stack>
+            <Section>
+              <RegisterForm>
+                <Input
+                  label="auth.name"
+                  placeholder="auth.name_placeholder"
+                  error={errors.name?.message}
+                  required
+                  maxLength={64}
+                  {...register('name')}
+                />
+                <Input
+                  label="auth.identifier"
+                  placeholder="auth.identifier_placeholder"
+                  error={errors.identifier?.message}
+                  required
+                  help="auth.identifier_help"
+                  maxLength={16}
+                  {...register('identifier')}
+                />
+                <Input
+                  label="auth.password"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="auth.password_placeholder"
+                  error={errors.pwd?.message}
+                  required
+                  {...register('pwd')}
+                />
+                <Input
+                  label="auth.password_confirmation"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="auth.password_placeholder"
+                  error={errors.pwd2?.message}
+                  required
+                  {...register('pwd2')}
+                />
+              </RegisterForm>
+            </Section>
+            <Section variant="transparent">
+              <ButtonsContainer center>
+                <Button
+                  disabled={isPending}
+                  size="large"
+                  variant="primary"
+                  type="submit"
+                  text="application.send"
+                />
+              </ButtonsContainer>
+            </Section>
+          </Stack>
+        </Form>
+      </Stack>
     </PageContent>
   );
 };

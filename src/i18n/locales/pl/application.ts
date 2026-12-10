@@ -12,6 +12,8 @@ const application = {
     incorrect_country: 'Niepoprawny kod kraju',
     incorrect_characters:
       'Niedozwolony znak, dozwolone polskie znaki, cyfry oraz znaki specjalne.',
+    incorrect_identifier:
+      'Niepoprawny identyfikator, dopuszczalne małe litery, cyfry i -.',
   },
   auth: {
     email: 'Email',
@@ -32,6 +34,12 @@ const application = {
     mobile_app_heading: 'Pobierz aplikację mobilną',
     mobile_app_android: 'Google Play',
     mobile_app_ios: 'App Store',
+    name: 'Nazwa',
+    name_placeholder: 'Nazwa franczyzobiorcy',
+    identifier: 'Identyfikator',
+    identifier_placeholder: 'franczyza',
+    identifier_help:
+      'Uwaga! Identyfikator jest wykorzystywany do rozpoznania danego franczyzobiorcy, po jego zmianie nastąpi zmiana adresu/linku do platformy. Dozwolone tylko cyfry i małe litery, znaki specjalne są niedozwolone.',
   },
   rent: {
     rentier_data: 'Dane najemcy',

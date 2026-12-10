@@ -44,6 +44,7 @@ export type InputProps = {
   value?: string;
   defaultValue?: string;
   autoComplete?: string;
+  maxLength?: number;
 } & InputSizeProps &
   UseFormRegisterReturn;
 
@@ -60,6 +61,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       value,
       defaultValue,
       autoComplete,
+      maxLength,
       size,
       big,
       compact,
@@ -87,6 +89,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           value={value}
           defaultValue={defaultValue}
           autoComplete={autoComplete}
+          maxLength={maxLength}
           placeholder={placeholder ? __(placeholder) : ''}
         />
         {error ? <ErrorText error={error} /> : null}

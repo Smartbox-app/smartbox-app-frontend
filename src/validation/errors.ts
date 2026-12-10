@@ -9,5 +9,6 @@ export const errors = {
   incorrect_nip: 'validation.incorrect_nip',
   incorrect_country: 'validation.incorrect_country',
   incorrect_characters: 'validation.incorrect_characters',
+  incorrect_identifier: 'validation.incorrect_identifier',
   min_chars: (chars: number) => `validation.min_chars:${chars}`,
 };
