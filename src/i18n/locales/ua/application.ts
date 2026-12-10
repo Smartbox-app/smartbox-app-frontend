@@ -18,6 +18,8 @@ const application = {
     incorrect_country: 'Недійсний код країни',
     incorrect_characters:
       'Недопустимий символ. Дозволені польські літери, цифри та спеціальні символи.',
+    incorrect_identifier:
+      'Недійсний ідентифікатор. Дозволені малі літери, цифри та -.',
   },
   auth: {
     email: 'Ел. пошта',
@@ -38,6 +40,12 @@ const application = {
     mobile_app_heading: 'Завантажте мобільний застосунок',
     mobile_app_android: 'Google Play',
     mobile_app_ios: 'App Store',
+    name: 'Назва',
+    name_placeholder: 'Назва франчайзі',
+    identifier: 'Ідентифікатор',
+    identifier_placeholder: 'franchise',
+    identifier_help:
+      'Увага! Ідентифікатор використовується для розпізнавання конкретного франчайзі; після його зміни зміниться адреса/посилання на платформу. Дозволені лише цифри та малі літери, спеціальні символи заборонені.',
   },
   rent: {
     rentier_data: 'Дані орендаря',

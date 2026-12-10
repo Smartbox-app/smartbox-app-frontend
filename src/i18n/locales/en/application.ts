@@ -18,6 +18,8 @@ const application = {
     incorrect_country: 'Invalid country code',
     incorrect_characters:
       'Invalid character. Polish letters, digits, and special characters are allowed.',
+    incorrect_identifier:
+      'Invalid identifier. Lowercase letters, digits, and - are allowed.',
   },
   auth: {
     email: 'Email',
@@ -38,6 +40,12 @@ const application = {
     mobile_app_heading: 'Download the mobile app',
     mobile_app_android: 'Google Play',
     mobile_app_ios: 'App Store',
+    name: 'Name',
+    name_placeholder: 'Franchisee name',
+    identifier: 'Identifier',
+    identifier_placeholder: 'franchise',
+    identifier_help:
+      'Note! The identifier is used to recognize a given franchisee; changing it will change the platform address/link. Only digits and lowercase letters are allowed; special characters are not permitted.',
   },
   rent: {
     rentier_data: 'Renter details',
