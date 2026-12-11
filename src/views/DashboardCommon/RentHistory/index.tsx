@@ -17,6 +17,7 @@ import {
 import { ButtonsContainer } from 'src/components/Layout';
 
 import { RentAgreementButton } from '../SingleRentDetail/RentAgreementButton';
+import { PeriodStatus } from './components/PeriodStatus';
 
 interface Props {
   description: RentDescription[];
@@ -230,17 +231,10 @@ export const RentHistory = ({
                               <strong>{formatPrice(period.value)}</strong>
                             </RowPrice>
                             <span>
-                              {period.paid ? (
-                                __('application.periodPaid')
-                              ) : (
-                                <>
-                                  {__('application.periodUnpaid')} (
-                                  {__('application.periodPaymentTo', {
-                                    date: dateOnly(period.paymentTo),
-                                  })}
-                                  )
-                                </>
-                              )}
+                              <PeriodStatus
+                                paid={period.paid}
+                                paymentTo={period.paymentTo}
+                              />
                             </span>
                           </DetailsRow>
                         );

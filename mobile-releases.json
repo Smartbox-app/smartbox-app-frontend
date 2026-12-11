@@ -32,12 +32,14 @@
       "version": "1.2.2"
     },
     "moibox": {
-      "iosBuild": 8,
-      "androidCode": 9
+      "iosBuild": 9,
+      "androidCode": 10,
+      "version": "1.2.2"
     },
     "pakstak": {
-      "iosBuild": 5,
-      "androidCode": 3
+      "iosBuild": 6,
+      "androidCode": 4,
+      "version": "1.2.2"
     },
     "vivabox": {
       "iosBuild": 2,

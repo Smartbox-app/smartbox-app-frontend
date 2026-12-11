@@ -1875,6 +1875,7 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
       versionAndroidReview: 'Android-Version in Prüfung',
       maintenanceIos: 'iOS-Wartungsmodus',
       maintenanceAndroid: 'Android-Wartungsmodus',
+      updateLock: 'Update-Sperre',
     },
     role: {
       admin: 'Superadministrator',
@@ -2032,11 +2033,12 @@ Advanced Matching (getrennt von den Parametern unten, E-Mail im Browser gehasht)
     added: 'Konfiguration hinzugefügt',
     updated: 'Konfiguration aktualisiert',
     newVersion: 'Neue Version',
+    update: 'Aktualisieren',
+    clickToUpdate: 'Zum Aktualisieren tippen.',
     deleteConfirmation: 'Möchten Sie diese Konfiguration wirklich löschen?',
-    androidNewVersion:
-      'Eine neue Version der App ist verfügbar. Gehen Sie zu Google Play, um sie zu aktualisieren.',
-    iosNewVersion:
-      'Eine neue Version der App ist verfügbar. Gehen Sie zum App Store, um sie zu aktualisieren.',
+    updateRequired: 'Ein Update ist erforderlich, um fortzufahren.',
+    androidNewVersion: 'Eine neue Version der App ist verfügbar.',
+    iosNewVersion: 'Eine neue Version der App ist verfügbar.',
     maintenance: 'Die Wartung läuft.',
     list: 'Konfigurationsliste',
     type: 'Typ',

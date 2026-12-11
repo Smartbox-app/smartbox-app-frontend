@@ -1827,6 +1827,7 @@ Advanced Matching (окремо від параметрів нижче, елек
       versionAndroidReview: 'Версія Android на перевірці',
       maintenanceIos: 'Режим обслуговування iOS',
       maintenanceAndroid: 'Режим обслуговування Android',
+      updateLock: 'Блокування оновлення',
     },
     role: {
       admin: 'Суперадміністратор',
@@ -1982,11 +1983,12 @@ Advanced Matching (окремо від параметрів нижче, елек
     added: 'Конфігурацію додано',
     updated: 'Конфігурацію оновлено',
     newVersion: 'Нова версія',
+    update: 'Оновити',
+    clickToUpdate: 'Натисніть, щоб оновити.',
     deleteConfirmation: 'Ви справді хочете видалити цю конфігурацію?',
-    androidNewVersion:
-      'Доступна нова версія застосунку. Перейдіть у Google Play, щоб оновити.',
-    iosNewVersion:
-      'Доступна нова версія застосунку. Перейдіть в App Store, щоб оновити.',
+    updateRequired: 'Оновлення необхідне, щоб продовжити.',
+    androidNewVersion: 'Доступна нова версія застосунку.',
+    iosNewVersion: 'Доступна нова версія застосунку.',
     maintenance: 'Триває технічне обслуговування.',
     list: 'Список конфігурацій',
     type: 'Тип',

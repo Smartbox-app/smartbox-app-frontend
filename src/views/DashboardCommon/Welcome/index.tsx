@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import styled from 'styled-components';
 
+import { useNativeUpdateLock } from 'src/components/AppWrapper/update-lock';
 import { Header } from 'src/components/ui';
 import { __ } from 'src/helpers/i18n';
 import { useAppForeground } from 'src/hooks/useAppForeground';
@@ -34,6 +35,7 @@ const WelcomeHeader = styled('div')(({ theme }) => ({
 const Welcome = () => {
   const queryClient = useQueryClient();
   const { data: user } = useGetMyDetailsQuery();
+  const rentsOnly = useNativeUpdateLock() === 'rents';
 
   const { data: rentsList = [], isPending: loadingRents } =
     useGetMyRentsQuery();
@@ -58,9 +60,9 @@ const Welcome = () => {
         <Header variant="main">
           {__('application.hi')} {user.firstName}
         </Header>
-        <NewRentButton />
+        {rentsOnly ? null : <NewRentButton />}
       </WelcomeHeader>
-      <Sale />
+      {rentsOnly ? null : <Sale />}
       <Message />
       <Storage
         myRentList={rentsList}
@@ -74,7 +76,7 @@ const Welcome = () => {
           title="manage_authorized_boxes"
         />
       ) : null}
-      <OrdersHistory />
+      {rentsOnly ? null : <OrdersHistory />}
     </>
   );
 };

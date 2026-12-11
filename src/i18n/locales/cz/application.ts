@@ -1823,6 +1823,7 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
       versionAndroidReview: 'Verze Android v procesu ověření',
       maintenanceIos: 'Režim údržby iOS',
       maintenanceAndroid: 'Režim údržby Android',
+      updateLock: 'Zámek aktualizace',
     },
     role: {
       admin: 'Superadministrátor',
@@ -1977,11 +1978,12 @@ Advanced Matching (odděleně od parametrů níže, e-mail zahashovaný v prohl�
     added: 'Konfigurace přidána',
     updated: 'Konfigurace aktualizována',
     newVersion: 'Nová verze',
+    update: 'Aktualizovat',
+    clickToUpdate: 'Klikněte pro aktualizaci.',
     deleteConfirmation: 'Opravdu chcete tuto konfiguraci smazat?',
-    androidNewVersion:
-      'Je k dispozici nová verze aplikace. Přejděte do Google Play a aktualizujte ji.',
-    iosNewVersion:
-      'Je k dispozici nová verze aplikace. Přejděte do App Store a aktualizujte ji.',
+    updateRequired: 'Aktualizace je nutná, abyste mohli pokračovat.',
+    androidNewVersion: 'Je k dispozici nová verze aplikace.',
+    iosNewVersion: 'Je k dispozici nová verze aplikace.',
     maintenance: 'Probíhá údržba.',
     list: 'Seznam konfigurací',
     type: 'Typ',

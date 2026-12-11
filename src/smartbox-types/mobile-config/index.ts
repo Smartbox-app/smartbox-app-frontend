@@ -1,3 +1,5 @@
+export type AppUpdateLock = 'full' | 'rents' | 'info';
+
 export type MobileConfigType =
   | 'web'
   | 'ios_review'
@@ -6,6 +8,7 @@ export type MobileConfigType =
   | 'android_review'
   | 'ios_maintenance'
   | 'android_maintenance'
+  | 'update_lock'
 
 export interface MobileConfigEntity {
   id: string;
@@ -39,4 +42,6 @@ export interface MobileAppConfigResponse {
   isMaintenance: boolean;
   /** Platform-specific + shared mobile messages (non-empty only). */
   messages: string[];
+  /** Missing or unknown values mean a full lock. */
+  updateLock?: AppUpdateLock;
 }

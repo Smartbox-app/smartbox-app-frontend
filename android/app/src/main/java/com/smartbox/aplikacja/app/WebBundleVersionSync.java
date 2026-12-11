@@ -1,4 +1,4 @@
-package com.smartbox.vivabox.app;
+package com.smartbox.aplikacja.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;

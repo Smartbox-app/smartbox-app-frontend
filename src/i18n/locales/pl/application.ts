@@ -1830,6 +1830,7 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
       versionAndroidReview: 'Wersja Android w procesie weryfikacji',
       maintenanceIos: 'Tryb maintenance iOS',
       maintenanceAndroid: 'Tryb maintenance Android',
+      updateLock: 'Blokada aktualizacji',
     },
     role: {
       admin: 'Superadministrator',
@@ -1987,11 +1988,12 @@ Advanced Matching (osobno od parametrów poniżej, e-mail hashowany w przegląda
     added: 'Dodano konfigurację',
     updated: 'Zaktualizowano konfigurację',
     newVersion: 'Nowa wersja',
+    update: 'Aktualizuj',
+    clickToUpdate: 'Kliknij aby zaktualizować.',
     deleteConfirmation: 'Czy na pewno chcesz usunąć konfigurację?',
-    androidNewVersion:
-      'Nowa wersja aplikacji jest dostępna. Przejdź do Google Play aby zaktualizować.',
-    iosNewVersion:
-      'Nowa wersja aplikacji jest dostępna. Przejdź do App Store aby zaktualizować.',
+    updateRequired: 'Aktualizacja jest konieczna, aby kontynuować.',
+    androidNewVersion: 'Dostępna jest nowa wersja aplikacji.',
+    iosNewVersion: 'Dostępna jest nowa wersja aplikacji.',
     maintenance: 'Trwa przerwa techniczna.',
     list: 'Lista konfiguracji',
     type: 'Typ',
