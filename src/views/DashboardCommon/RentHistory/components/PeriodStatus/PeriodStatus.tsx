@@ -1,6 +1,7 @@
+import styled from 'styled-components';
+
 import { __ } from 'src/helpers/i18n';
 import { dateOnly } from 'src/utils/format-date';
-import styled from 'styled-components';
 
 type PeriodStatusProps = {
   paid: boolean;
