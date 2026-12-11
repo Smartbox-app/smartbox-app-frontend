@@ -15,6 +15,22 @@ import { unregisterServiceWorkersIfNative } from 'src/utils/unregister-service-w
 import 'font-awesome/css/font-awesome.min.css';
 import 'src/index.scss';
 
+// ponytail: Chrome translate and password managers reparent nodes. React then throws removeChild and the error boundary blanks the app on login. Drop this if those mutations stop.
+const removeChild = Node.prototype.removeChild;
+Node.prototype.removeChild = function <T extends Node>(this: Node, child: T): T {
+  if (child.parentNode !== this) return child;
+  return removeChild.call(this, child) as T;
+};
+const insertBefore = Node.prototype.insertBefore;
+Node.prototype.insertBefore = function <T extends Node>(
+  this: Node,
+  node: T,
+  child: Node | null,
+): T {
+  if (child && child.parentNode !== this) return node;
+  return insertBefore.call(this, node, child) as T;
+};
+
 installStaleChunkReload();
 
 const bootstrap = async () => {

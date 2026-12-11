@@ -10,6 +10,7 @@ const configTypeToText: {
   android_review: 'application.tables.versionAndroidReview',
   ios_maintenance: 'application.tables.maintenanceIos',
   android_maintenance: 'application.tables.maintenanceAndroid',
+  update_lock: 'application.tables.updateLock',
 };
 
 export const mobileConfigTableSchema: TableSchema = {

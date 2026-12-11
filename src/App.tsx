@@ -55,7 +55,9 @@ const Login = React.lazy(() =>
 );
 const Register = React.lazy(() => import('src/views/Auth/Register'));
 const RestorePass = React.lazy(() => import('src/views/Auth/RestorePass'));
-const UserActivation = React.lazy(() => import('src/views/Auth/UserActivation'));
+const UserActivation = React.lazy(
+  () => import('src/views/Auth/UserActivation'),
+);
 const EmailSend = React.lazy(() => import('src/views/Auth/EmailSend'));
 
 const TenantActivation = React.lazy(
@@ -98,20 +100,18 @@ CapacitorApp.addListener('appUrlOpen', async ({ url }) => {
   }
 });
 
-
-
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
         <Router history={history}>
           <CustomThemeProvider>
+            <AppGlobalStyles />
             <AppWrapper>
-              <AppGlobalStyles />
               <OnlineContent>
                 {/* <UpdateInfoBar /> */}
                 <NotificationContainer />
-  
+
                 {/* <AppMessage /> */}
                 <ErrorBoundary>
                   <Suspense>

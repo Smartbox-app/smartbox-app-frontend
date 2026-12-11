@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, Redirect, Switch } from 'react-router-dom';
 
+import { useNativeUpdateLock } from 'src/components/AppWrapper/update-lock';
 import { Main } from 'src/components/Layout';
 import { DashboardContainer } from 'src/components/Layout/DashboardContainer';
 import MobileLogoContainer from 'src/components/Layout/MobileLogoContainer';
@@ -13,17 +14,22 @@ import { Welcome, Order, Profile, Contact } from '../DashboardCommon';
 import SingleRentDetail from '../DashboardCommon/SingleRentDetail';
 
 const DashboardUser = () => {
+  const rentsOnly = useNativeUpdateLock() === 'rents';
   const menuItems: MenuItemType[] = [
     {
       icon: <Home />,
       text: 'application.home',
       to: '/user/main',
     },
-    {
-      icon: <Settings />,
-      text: 'application.account',
-      to: '/user/profile',
-    },
+    ...(rentsOnly
+      ? []
+      : [
+          {
+            icon: <Settings />,
+            text: 'application.account',
+            to: '/user/profile',
+          },
+        ]),
   ];
 
   return (

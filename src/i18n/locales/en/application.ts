@@ -1819,6 +1819,7 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
       versionAndroidReview: 'Android version under review',
       maintenanceIos: 'iOS maintenance mode',
       maintenanceAndroid: 'Android maintenance mode',
+      updateLock: 'Update lock',
     },
     role: {
       admin: 'Superadministrator',
@@ -1974,11 +1975,12 @@ Advanced Matching (separate from the parameters below, email hashed in the brows
     added: 'Configuration added',
     updated: 'Configuration updated',
     newVersion: 'New version',
+    update: 'Update',
+    clickToUpdate: 'Click to update.',
     deleteConfirmation: 'Are you sure you want to delete this configuration?',
-    androidNewVersion:
-      'A new version of the app is available. Go to Google Play to update.',
-    iosNewVersion:
-      'A new version of the app is available. Go to the App Store to update.',
+    updateRequired: 'An update is required to continue.',
+    androidNewVersion: 'A new version of the app is available.',
+    iosNewVersion: 'A new version of the app is available.',
     maintenance: 'Maintenance is in progress.',
     list: 'Configuration list',
     type: 'Type',
