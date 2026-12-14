@@ -29,6 +29,7 @@ const List = () => {
   const hasFullAccess = [UserRole.admin, UserRole.client].includes(user!.role);
 
   scheme.removeFields('id');
+  if (!hasAdminAccess) scheme.removeFields('tenant');
 
   const handleReportDownload = () => {
     dispatch(showModal(<DownloadReportModal reportType="rent" />));

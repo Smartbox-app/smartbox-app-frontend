@@ -43,6 +43,7 @@ export interface StockAdminList {
   id: string;
   name: string;
   address: string;
+  tenant: string;
 }
 
 export class GateStatus {

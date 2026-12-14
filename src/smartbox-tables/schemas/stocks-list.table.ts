@@ -22,6 +22,15 @@ export const stocksList: TableSchema = {
       type: FieldType.Text,
     },
     {
+      name: 'application.tables.franchisee',
+      field: 'tenant',
+      mobile: true,
+      searchable: true,
+      sortable: true,
+      defaultSort: false,
+      type: FieldType.Text,
+    },
+    {
       name: 'application.tables.address',
       field: 'address',
       mobile: true,
