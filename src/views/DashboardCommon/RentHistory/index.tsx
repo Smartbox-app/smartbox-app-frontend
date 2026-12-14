@@ -230,11 +230,22 @@ export const RentHistory = ({
                             <RowPrice>
                               <strong>{formatPrice(period.value)}</strong>
                             </RowPrice>
-                            <span>
-                              <PeriodStatus
-                                paid={period.paid}
-                                paymentTo={period.paymentTo}
-                              />
+                            <span><PeriodStatus paid={period.paid} paymentTo={period.paymentTo} />
+                              {period.paid ? (
+                                   <>
+                                <span className='fa fa-check' />
+                                {__('application.periodPaid')}
+                                </>
+                              ) : (
+                                <>
+                                <span className='fa fa-times' />
+                                  {__('application.periodUnpaid')} (
+                                  {__('application.periodPaymentTo', {
+                                    date: dateOnly(period.paymentTo),
+                                  })}
+                                  )
+                                </>
+                              )}
                             </span>
                           </DetailsRow>
                         );
