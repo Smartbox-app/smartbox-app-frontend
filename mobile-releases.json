@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "apps": {
     "aplikacja": {
       "version": "1.2.2",
@@ -7,9 +7,9 @@
       "androidCode": 22
     },
     "wlasnybox": {
-      "version": "1.2.2",
-      "iosBuild": 15,
-      "androidCode": 22
+      "version": "1.2.3",
+      "iosBuild": 16,
+      "androidCode": 23
     },
     "superbox": {
       "iosBuild": 10,

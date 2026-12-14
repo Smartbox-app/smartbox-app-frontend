@@ -1,3 +1,10 @@
+## 1.2.3
+
+### pl
+- poprawa wyświetlania listy placów
+### en
+- site list display fix
+
 ## 1.2.2
 
 ### pl
