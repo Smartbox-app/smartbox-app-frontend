@@ -2,16 +2,18 @@
 /**
  * App Store / Google Play screenshots for every tenant in build-mobile-app.mjs.
  *
- * 402×874 CSS px × deviceScaleFactor 3 = 1206×2622 (iPhone 16 Pro).
- * Width stays under the 768px mobile layout breakpoint.
+ * Phone:  402×874 CSS px × deviceScaleFactor 3 = 1206×2622 (iPhone 16 Pro).
+ *         Width stays under the 768px mobile layout breakpoint.
+ * Tablet: 1032×1376 CSS px × deviceScaleFactor 2 = 2064×2752 (iPad Pro 13").
  *
  *   node scripts/store-screenshots.mjs
  *   node scripts/store-screenshots.mjs --app=aplikacja
  *   node scripts/store-screenshots.mjs --platform=ios
+ *   node scripts/store-screenshots.mjs --form=tablet
  *   node scripts/store-screenshots.mjs --headed
  *
  * Accounts: scripts/store-screenshots.accounts.json (gitignored).
- * Output:   store-screenshots/<app>/{ios,android}/01-login.png … 06-summary.png
+ * Output:   store-screenshots/<app>/{ios,android,ios-tablet,android-tablet}/01-login.png … 06-summary.png
  */
 
 import fs from 'fs';
@@ -21,9 +23,28 @@ import { chromium } from '@playwright/test';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'store-screenshots');
 const ACCOUNTS_PATH = path.join(ROOT, 'scripts/store-screenshots.accounts.json');
-const VIEWPORT = { width: 402, height: 874 };
-const SCALE = 3;
-const SHOT = { width: VIEWPORT.width * SCALE, height: VIEWPORT.height * SCALE };
+const withShot = (form) => ({
+  ...form,
+  shot: {
+    width: form.viewport.width * form.scale,
+    height: form.viewport.height * form.scale,
+  },
+});
+
+const FORMS = {
+  phone: withShot({
+    name: 'phone',
+    viewport: { width: 402, height: 874 },
+    scale: 3,
+    folder: (platform) => platform,
+  }),
+  tablet: withShot({
+    name: 'tablet',
+    viewport: { width: 1032, height: 1376 },
+    scale: 2,
+    folder: (platform) => `${platform}-tablet`,
+  }),
+};
 
 const arg = (name) => {
   const hit = process.argv.find((item) => item.startsWith(`--${name}=`));
@@ -35,9 +56,15 @@ const onlyApp = arg('app');
 const platformArg = arg('platform') || 'both';
 const platforms =
   platformArg === 'both' ? ['android', 'ios'] : [platformArg];
+const formArg = arg('form') || 'both';
+const forms =
+  formArg === 'both' ? [FORMS.phone, FORMS.tablet] : [FORMS[formArg]];
 
 if (!platforms.every((item) => item === 'android' || item === 'ios')) {
   throw new Error('--platform must be ios, android, or both');
+}
+if (!forms.every(Boolean)) {
+  throw new Error('--form must be phone, tablet, or both');
 }
 
 const mobileApps = () => {
@@ -152,7 +179,7 @@ const hideStoreChrome = async (page) => {
   });
 };
 
-const shot = async (page, file, { scroll = 'top' } = {}) => {
+const shot = async (page, file, { scroll = 'top', expected } = {}) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await page.addStyleTag({
     content: '[data-testid="app-version"]{display:none!important}',
@@ -167,17 +194,21 @@ const shot = async (page, file, { scroll = 'top' } = {}) => {
   await hideStoreChrome(page);
   await page.screenshot({ path: file, animations: 'disabled' });
   const size = pngSize(file);
-  if (size.width !== SHOT.width || size.height !== SHOT.height) {
+  if (size.width !== expected.width || size.height !== expected.height) {
     throw new Error(
-      `${path.basename(file)} is ${size.width}×${size.height}, expected ${SHOT.width}×${SHOT.height}`,
+      `${path.basename(file)} is ${size.width}×${size.height}, expected ${expected.width}×${expected.height}`,
     );
   }
   if (!file.includes('_shared')) console.log(`  ${path.relative(ROOT, file)}`);
 };
 
-const saveShared = (file, name) => {
+const saveShared = (file, name, form) => {
   for (const platform of platforms) {
-    const dest = path.join(path.dirname(path.dirname(file)), platform, name);
+    const dest = path.join(
+      path.dirname(path.dirname(file)),
+      form.folder(platform),
+      name,
+    );
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(file, dest);
     console.log(`  ${path.relative(ROOT, dest)}`);
@@ -232,13 +263,17 @@ const login = async (page, host, emails, password) => {
 };
 
 const ensurePolish = async (page) => {
-  const greeting = page.locator('h1').filter({ hasText: /Cześć|Hi\b/ });
+  const greeting = page.locator('h1').filter({
+    hasText: /Cześć|Hi\b|Hallo|Dobrý den|Добрий день/,
+  });
   await greeting.waitFor();
   if ((await greeting.innerText()).includes('Cześć')) return;
 
-  await page.getByRole('button', { name: 'EN', exact: true }).evaluate((el) => {
-    el.click();
-  });
+  await page
+    .getByRole('button', { name: /^(PL|EN|DE|CS|CZ|UA)$/ })
+    .evaluate((el) => {
+      el.click();
+    });
   await page.getByRole('button', { name: 'PL', exact: true }).evaluate((el) => {
     el.click();
   });
@@ -254,10 +289,10 @@ const clickRadio = async (page, selector) => {
   });
 };
 
-const publish = async (page, dir, name, options) => {
+const publish = async (page, dir, name, form, options) => {
   const file = path.join(dir, '_shared', name);
-  await shot(page, file, options);
-  saveShared(file, name);
+  await shot(page, file, { ...options, expected: form.shot });
+  saveShared(file, name, form);
 };
 
 const openOrder = async (page, host, base) => {
@@ -320,12 +355,12 @@ const stockWithAvailableSize = async (page, host, base) => {
   throw new Error('no available box size');
 };
 
-const captureTenant = async (browser, app, account) => {
+const captureTenant = async (browser, app, account, form) => {
   const context = await browser.newContext({
-    viewport: VIEWPORT,
-    deviceScaleFactor: SCALE,
+    viewport: form.viewport,
+    deviceScaleFactor: form.scale,
     locale: 'pl-PL',
-    isMobile: true,
+    isMobile: form.name === 'phone',
     hasTouch: true,
     colorScheme: 'light',
   });
@@ -341,7 +376,12 @@ const captureTenant = async (browser, app, account) => {
 
   const page = await context.newPage();
   const dir = path.join(OUT, app);
-  fs.rmSync(dir, { recursive: true, force: true });
+  for (const platform of platforms) {
+    fs.rmSync(path.join(dir, form.folder(platform)), {
+      recursive: true,
+      force: true,
+    });
+  }
 
   try {
     await page.goto(`https://${account.host}/login`, { waitUntil: 'domcontentloaded' });
@@ -354,11 +394,15 @@ const captureTenant = async (browser, app, account) => {
     await dismissCookies(page);
 
     if (platforms.includes('android')) {
-      await shot(page, path.join(dir, 'android/01-login.png'));
+      await shot(page, path.join(dir, form.folder('android'), '01-login.png'), {
+        expected: form.shot,
+      });
     }
     if (platforms.includes('ios')) {
       await hideSocial(page);
-      await shot(page, path.join(dir, 'ios/01-login.png'));
+      await shot(page, path.join(dir, form.folder('ios'), '01-login.png'), {
+        expected: form.shot,
+      });
     }
 
     const email = await login(page, account.host, account.emails, account.password);
@@ -383,7 +427,7 @@ const captureTenant = async (browser, app, account) => {
     await greeting.evaluate((el) => {
       el.textContent = 'Cześć Joe';
     });
-    await publish(page, dir, '02-dashboard.png');
+    await publish(page, dir, '02-dashboard.png', form);
 
     try {
       await stockWithAvailableSize(page, account.host, base);
@@ -392,31 +436,31 @@ const captureTenant = async (browser, app, account) => {
         await page.getByRole('button', { name: 'Wróć' }).click();
         await page.getByRole('heading', { name: /Proszę wybrać/ }).waitFor();
         await reveal(page.getByRole('heading', { name: /Proszę wybrać/ }));
-        await publish(page, dir, '03-stock.png', { scroll: 'keep' });
+        await publish(page, dir, '03-stock.png', form, { scroll: 'keep' });
         await page.getByRole('button', { name: 'Dalej' }).click();
         await page.getByRole('heading', { name: /Proszę wybrać rozmiar/ }).waitFor();
         await reveal(page.getByRole('heading', { name: /Proszę wybrać rozmiar/ }));
-        await publish(page, dir, '04-size.png', { scroll: 'keep' });
+        await publish(page, dir, '04-size.png', form, { scroll: 'keep' });
       }
       throw error;
     }
     await page.getByRole('button', { name: 'Wróć' }).click();
     await page.getByRole('heading', { name: /Proszę wybrać/ }).waitFor();
     await reveal(page.getByRole('heading', { name: /Proszę wybrać/ }));
-    await publish(page, dir, '03-stock.png', { scroll: 'keep' });
+    await publish(page, dir, '03-stock.png', form, { scroll: 'keep' });
     await page.getByRole('button', { name: 'Dalej' }).click();
 
     await page.getByRole('heading', { name: /Proszę wybrać rozmiar/ }).waitFor();
     await clickRadio(page, 'input[type="radio"]:not([disabled])');
     await page.waitForURL((url) => url.searchParams.has('group'));
     await reveal(page.getByRole('heading', { name: /Proszę wybrać rozmiar/ }));
-    await publish(page, dir, '04-size.png', { scroll: 'keep' });
+    await publish(page, dir, '04-size.png', form, { scroll: 'keep' });
     await page.getByRole('button', { name: 'Dalej' }).click();
 
     await page.getByText('Wybierz datę rozpoczęcia wynajmu').waitFor();
     await page.locator('.flatpickr-calendar').first().waitFor();
     await reveal(page.getByText('Wybierz datę rozpoczęcia wynajmu'));
-    await publish(page, dir, '05-date.png', { scroll: 'keep' });
+    await publish(page, dir, '05-date.png', form, { scroll: 'keep' });
     const next = page.getByRole('button', { name: 'Dalej' });
     const satisfyAddons = async () => {
       await page.locator('ul').evaluateAll((lists) => {
@@ -470,7 +514,7 @@ const captureTenant = async (browser, app, account) => {
     await page.getByText('Szczegóły ceny').evaluate((el) => {
       el.scrollIntoView({ block: 'center' });
     });
-    await publish(page, dir, '06-summary.png', { scroll: 'keep' });
+    await publish(page, dir, '06-summary.png', form, { scroll: 'keep' });
   } finally {
     fs.rmSync(path.join(dir, '_shared'), { recursive: true, force: true });
     await context.close();
@@ -499,7 +543,10 @@ const main = async () => {
       }
       console.log(`\n${app} (${account.host})`);
       try {
-        await captureTenant(browser, app, account);
+        for (const form of forms) {
+          console.log(`  ${form.name} ${form.shot.width}×${form.shot.height}`);
+          await captureTenant(browser, app, account, form);
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         failed.push(`${app}: ${message}`);
@@ -514,7 +561,10 @@ const main = async () => {
     console.error(`\n${failed.length} tenant(s) failed:\n${failed.join('\n')}`);
     process.exit(1);
   }
-  console.log(`\nDone. ${SHOT.width}×${SHOT.height}px in ${path.relative(ROOT, OUT)}/`);
+  const sizes = forms
+    .map((form) => `${form.name} ${form.shot.width}×${form.shot.height}`)
+    .join(', ');
+  console.log(`\nDone. ${sizes} in ${path.relative(ROOT, OUT)}/`);
 };
 
 main().catch((error) => {

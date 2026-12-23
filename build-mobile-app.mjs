@@ -47,6 +47,7 @@ const folderToAppName = {
   moibox: 'Moibox - Self Storage',
   pakstak: 'PakStak - magazyn Ursynów',
   vivabox: 'Vivabox',
+  megabox: 'Megabox - Self Storage',
 };
 
 const folderToAppIdentifier = {
@@ -62,6 +63,7 @@ const folderToAppIdentifier = {
     moibox: 'com.smartbox.moibox.app',
     pakstak: 'com.smartbox.pakstak.app',
     vivabox: 'com.smartbox.vivabox.app',
+    megabox: 'com.smartbox.megabox.app',
   },
   android: {
     testowa: 'com.smartbox.testowa.app',
@@ -75,6 +77,7 @@ const folderToAppIdentifier = {
     moibox: 'com.smartbox.moibox.app',
     pakstak: 'com.smartbox.pakstak.app',  
     vivabox: 'com.smartbox.vivabox.app',
+    megabox: 'com.smartbox.megabox.app',
   },
 };
 
@@ -91,6 +94,7 @@ const folderToHostName = {
     moibox: 'moibox',
     pakstak: 'pakstak',
     vivabox: 'vivabox',
+    megabox: 'megabox',
   },
   local: { aplikacja: 'test' },
 };
@@ -172,6 +176,13 @@ const authIds = {
         id: '315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6.apps.googleusercontent.com',
         reversed:
           'com.googleusercontent.apps.315516464384-jk15b42au9tj3onsb3isc8lr5cqireq6',
+      }
+    },
+    megabox: {
+      google: {
+        id: '315516464384-ngs5tef7nrvpq4cpjk8u9atmaqpi4skm.apps.googleusercontent.com',
+        reversed:
+          'com.googleusercontent.apps.315516464384-ngs5tef7nrvpq4cpjk8u9atmaqpi4skm',
       }
     }
   },
