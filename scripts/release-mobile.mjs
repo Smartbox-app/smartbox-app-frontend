@@ -41,7 +41,11 @@ function parseChangelog(markdown) {
   });
 }
 
-function notesFor(app, sections, releasedVersion) {
+function notesFor(app, sections, releasedVersion, releaseNotes) {
+  if (releaseNotes) {
+    if (releaseNotes.length > 500) fail("release notes are longer than Play's 500 characters");
+    return { pl: releaseNotes };
+  }
   // ponytail: pakstak is the only app with an English store listing
   const langs = app === 'pakstak' ? ['pl', 'en'] : ['pl'];
   const newest = sections[0].version;
@@ -278,27 +282,56 @@ async function publishPlay({ bundleId, aab, version, notes, serviceAccount, trac
     `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${bundleId}/edits/${edit.id}/bundles?uploadType=media`,
     { token, file: aab },
   );
-  await readJson(await request(`${base}/edits/${edit.id}/tracks/${track}`, {
-    method: 'PUT',
-    headers: { ...auth, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      track,
-      releases: [{
-        name: version,
-        status: 'completed',
-        versionCodes: [String(uploaded.versionCode)],
-        releaseNotes: Object.entries(notes).map(([lang, text]) => ({
-          language: PLAY_LANG[lang],
-          text,
-        })),
-      }],
-    }),
-  }));
-  await readJson(await request(`${base}/edits/${edit.id}:commit`, {
-    method: 'POST',
-    headers: auth,
-  }));
-  console.log(`Play ${track} ${version} (${uploaded.versionCode})`);
+  console.log(`Play bundle versionCode ${uploaded.versionCode}`);
+  const releaseBody = (status) => JSON.stringify({
+    track,
+    releases: [{
+      name: version,
+      status,
+      versionCodes: [String(uploaded.versionCode)],
+      releaseNotes: Object.entries(notes).map(([lang, text]) => ({
+        language: PLAY_LANG[lang],
+        text,
+      })),
+    }],
+  });
+  const putTrack = async (targetTrack, status) => {
+    const body = releaseBody(status).replace(
+      `"track":${JSON.stringify(track)}`,
+      `"track":${JSON.stringify(targetTrack)}`,
+    );
+    console.log(`Play put ${targetTrack} ${status}`);
+    const response = await request(`${base}/edits/${edit.id}/tracks/${targetTrack}`, {
+      method: 'PUT',
+      headers: { ...auth, 'Content-Type': 'application/json' },
+      body,
+    });
+    if (response.ok) return null;
+    return `${response.status} ${await response.text()}`;
+  };
+  let savedTrack = track;
+  let releaseStatus = 'completed';
+  const updateTrack = async () => {
+    const error = await putTrack(savedTrack, releaseStatus);
+    if (error) fail(error.slice(0, 800));
+  };
+  const commitEdit = async () => {
+    const response = await request(`${base}/edits/${edit.id}:commit`, {
+      method: 'POST',
+      headers: auth,
+    });
+    if (response.ok) return null;
+    return `${response.status} ${await response.text()}`;
+  };
+  await updateTrack();
+  let commitError = await commitEdit();
+  if (commitError?.includes('draft app')) {
+    releaseStatus = 'draft';
+    await updateTrack();
+    commitError = await commitEdit();
+  }
+  if (commitError) fail(commitError.slice(0, 800));
+  console.log(`Play ${savedTrack} ${version} (${uploaded.versionCode}, ${releaseStatus})`);
 }
 
 async function promotePlay({ bundleId, version, versionCode, notes, serviceAccount }) {
@@ -434,6 +467,9 @@ function selfCheck() {
   if (notesFor('aplikacja', sections, '1.2.0').pl !== '- new') fail('shipped app should get only the new notes');
   if (notesFor('superbox', sections).pl !== '- old\n- new') fail('unshipped app should get both notes');
   if (notesFor('pakstak', sections).en !== '- old en\n- new en') fail('pakstak notes should include English');
+  if (notesFor('megabox', sections, undefined, 'Pierwsza wersja aplikacji').pl !== 'Pierwsza wersja aplikacji') {
+    fail('an app release note should replace the changelog');
+  }
 
   const gradle = stampAndroid(
     'android {\n    defaultConfig {\n        versionCode 1\n        versionName "1.0"\n    }\n    buildTypes {\n        release {\n            minifyEnabled false\n        }\n    }\n}\n',
@@ -474,7 +510,7 @@ async function main() {
   if (cmpVersion(version, releases.version) < 0) {
     fail(`Changelog ${version} is behind ${RELEASES_PATH} ${releases.version}`);
   }
-  const notes = notesFor(app, sections, entry.version);
+  const notes = notesFor(app, sections, entry.version, entry.releaseNotes);
   const bundleId = `com.smartbox.${app}.app`;
 
   if (args.notes) {
@@ -594,6 +630,10 @@ async function main() {
   ], { cwd: path.resolve('release') });
 
   await publishAppleNotes({ bundleId, version: version, notes, p8Path });
+  if (entry.releaseNotes) {
+    delete entry.releaseNotes;
+    fs.writeFileSync(RELEASES_PATH, `${JSON.stringify(releases, null, 2)}\n`);
+  }
   console.log(`\n${app} ${version} uploaded.`);
 }
 

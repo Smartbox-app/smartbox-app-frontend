@@ -44,13 +44,6 @@ const List = () => {
     field: 'actions',
     mobile: true,
     buttons: [
-      hasAdminAccess
-        ? {
-            name: 'application.delete',
-            type: 'danger',
-            click: (data: StockAdminList) => confirmStockDelete(data),
-          }
-        : null,
       {
         name: 'application.manage',
         type: 'primary',
@@ -59,6 +52,13 @@ const List = () => {
             `/${UserService.getSlugByRole(user!.role)}/locations/stocks/${data.id}`,
           ),
       },
+      hasAdminAccess
+        ? {
+            name: 'application.delete',
+            type: 'danger',
+            click: (data: StockAdminList) => confirmStockDelete(data),
+          }
+        : null,
     ],
   });
 

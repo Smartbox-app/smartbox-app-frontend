@@ -45,6 +45,12 @@
       "iosBuild": 2,
       "androidCode": 2,
       "version": "1.2.2"
+    },
+    "megabox": {
+      "iosBuild": 1,
+      "androidCode": 1,
+      "releaseNotes": "Pierwsza wersja aplikacji",
+      "version": "1.2.3"
     }
   }
 }
